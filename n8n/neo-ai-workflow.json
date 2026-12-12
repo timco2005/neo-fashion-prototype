@@ -1,0 +1,158 @@
+{
+  "name": "NEO FASHION AI (Gemini)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "neo-ai",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6d1f0c2e-9b7a-4c55-9a51-neofashion01"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Build Gemini request\" (Run Once for All Items)\nconst KEY = 'PASTE_GEMINI_API_KEY_HERE'; // https://aistudio.google.com/apikey — не публикуйте ключ в GitHub\nconst MODEL = 'gemini-3.5-flash-lite'; // модель из вашего плана; для более точного распознавания фото можно 'gemini-3.5-flash'\n\nconst b = $input.first().json.body || {};\nconst lang = { uz: 'Uzbek (Latin script)', ru: 'Russian', en: 'English' }[b.lang] || 'Russian';\nconst SCHEMA = 'Return ONLY a JSON object with these keys: ' +\n  '\"tags\": array of 3-5 short tags in ' + lang + ' describing the garment; ' +\n  '\"summary\": one short sentence in ' + lang + '; ' +\n  '\"reply\": one short friendly sentence in ' + lang + ' — if some fields are unknown, ask about the most important missing one; ' +\n  '\"item\": 0 T-shirt, 1 polo, 2 shirt, 3 hoodie or sweatshirt, or null; ' +\n  '\"qty\": number of pieces as an integer, or null; ' +\n  '\"fabric\": 0 cotton jersey, 1 cotton poplin, 2 linen, 3 atlas/adras silk, or null; ' +\n  '\"width\": fabric width 0 = 150 cm, 1 = 160 cm, 2 = 180 cm, or null; ' +\n  '\"color\": closest of 0 black, 1 white, 2 pink, 3 light blue, or null; ' +\n  '\"size\": 0 mixed S-XL, 1 L oversized, 2 regular fit, or null; ' +\n  '\"logo\": 0 print, 1 embroidery, 2 no logo, or null; ' +\n  '\"budget\": whole batch budget 0 = up to 3 million UZS, 1 = 3-5 million, 2 = over 5 million, or null; ' +\n  '\"term\": 0 about 2 weeks, 1 about 3 weeks, 2 a month or more, or null. ' +\n  'Use null for anything not stated or not visible. Never invent numbers.';\nconst ROLE = 'You are the AI assistant of NEO FASHION, a clothing production platform in Uzbekistan. ';\n\nlet parts;\nif (b.mode === 'photo') {\n  const m = String(b.image || '').match(/^data:(image\\/[\\w.+-]+);base64,(.+)$/);\n  parts = m\n    ? [{ text: ROLE + 'Look at the garment in the photo (it may be a Pinterest screenshot) and turn it into a production brief. ' + SCHEMA },\n       { inline_data: { mime_type: m[1], data: m[2] } }]\n    : [{ text: ROLE + 'No image was received. ' + SCHEMA }];\n} else {\n  const text = String(b.text || '').slice(0, 2000);\n  parts = [{ text: ROLE + 'The client wrote (it may be Uzbek, Russian or English): \"\"\"' + text + '\"\"\". Extract the production brief from it. ' + SCHEMA }];\n}\n\nreturn [{ json: { key: KEY, model: MODEL, payload: { contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } } } }];\n"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Build Gemini request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $json.key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Parse Gemini answer\" (Run Once for All Items)\nconst r = $input.first().json;\ntry {\n  const txt = r.candidates[0].content.parts.map(p => p.text || '').join('');\n  const j = JSON.parse(txt.replace(/^\\s*```(?:json)?/i, '').replace(/```\\s*$/, '').trim());\n  return [{ json: { ok: true, ...j } }];\n} catch (e) {\n  const msg = (r.error && r.error.message) || 'Could not read the AI answer';\n  return [{ json: { ok: false, error: msg } }];\n}\n"
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Parse Gemini answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Gemini request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Gemini request": {
+      "main": [
+        [
+          {
+            "node": "Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "main": [
+        [
+          {
+            "node": "Parse Gemini answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Gemini answer": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -14,7 +14,7 @@
 ### Bu nima
 **Fashion × IT × AI** xakatoni (Toshkent, 2026-yil 13-dekabr) uchun mobil ilovaning bosiladigan prototipi. Butun prototip bitta `index.html` faylda: o'rnatish ham, yig'ish ham kerak emas. Tillar: o'zbek, rus, ingliz (yuqoridagi tugmalar).
 
-> **Muhim:** bu demo. AI javoblari, rasmni aniqlash, Telegram orqali kirish, to'lov va bosqichlar summalari taqlid qilinadi. Haqiqiy pul ham, serverga so'rov ham yo'q.
+> **Muhim:** AI ulanmagan bo'lsa — demo: AI javoblari, rasmni aniqlash, Telegram orqali kirish, to'lov va bosqichlar summalari taqlid qilinadi. Haqiqiy pul ham, serverga so'rov ham yo'q.
 
 ### G'oya
 Moda uchun AI-platforma: odam kiyim g'oyasini aytadi, AI uni brifga aylantiradi, **kod** mato sarfi, raskladka va narxni hisoblaydi, platforma jamoani (dizayner, konstruktor, sex…) topadi va tayyor kolleksiyani oldindan buyurtma bilan marketga chiqaradi. Partiya faqat buyurtmalar yig'ilgach tikiladi.
@@ -34,6 +34,15 @@ Yoki faylni yuklab oling:
 3. **Android:** faylni yuklab oling → «Fayllar» → `index.html` → **Chrome** bilan oching.
 4. **iPhone:** yuklab olingan fayl «Fayllar» ilovasida ishlamaydi — yuqoridagi havolani Safari'da oching.
 
+### Haqiqiy AI ni ulash (lokal, n8n + Gemini)
+Prototip AI siz ham ishlaydi (demo rejim). Haqiqiy AI uchta joyda ishlaydi: **rasm → teglar va brif**, **erkin matn → 9 maydonli brif**, **ovoz** (mikrofon, o'zbek tilida ham).
+1. n8n → Workflows → **Import from file** → `n8n/neo-ai-workflow.json`.
+2. «Build Gemini request» nodasini oching va `KEY` ga Gemini kalitini qo'ying (aistudio.google.com/apikey). Kalitni GitHub'ga yuklamang.
+3. Workflow'ni **Active** qiling. Manzil: `http://localhost:5678/webhook/neo-ai`.
+4. Repo papkasida: `python3 -m http.server 8000`, so'ng oching: `http://localhost:8000/?ai=http://localhost:5678/webhook/neo-ai` (yoki Profil → AI manzili).
+5. **Telefon uchun:** n8n internetdan ko'rinishi kerak, masalan `cloudflared tunnel --url http://localhost:5678`. Keyin: `https://timco2005.github.io/neo-fashion-prototype/?ai=https://SIZNING-TUNEL.trycloudflare.com/webhook/neo-ai`.
+Ovoz Chrome'da ishlaydi. AI ishlamasa, prototip «Qayta urinish» tugmasini va demo natijani ko'rsatadi.
+
 ### Demo ssenariy (5 daqiqa)
 1. **Kirish** — Telegram (botga kod) yoki «Demo kirish», rol: Mijoz.
 2. **Ilhom** — bazadan obraz tanlash yoki Pinterest skrinshotini yuklash, AI teglarni ko'rsatadi.
@@ -47,7 +56,7 @@ Yoki faylni yuklab oling:
 
 ### Nima bor, nima yo'q
 **Bor:** ssenariyning barcha ekranlari, brif bo'yicha formulali hisob, yuklanish skeleti, bo'sh holatlar, bayram oynasi, 3 til.
-**Keyingi bosqich:** haqiqiy AI (Gemini) va ovoz, haqiqiy raskladka algoritmi (Shapely), xato ekrani, haqiqiy kirish, to'lov va yetkazish.
+**Keyingi bosqich:** haqiqiy raskladka algoritmi (Shapely), xato ekrani, haqiqiy kirish, to'lov va yetkazish.
 
 ---
 
@@ -56,7 +65,7 @@ Yoki faylni yuklab oling:
 ### Что это
 Кликабельный прототип мобильного приложения для хакатона **Fashion × IT × AI** (Ташкент, 13 декабря 2026). Весь прототип — один файл `index.html`, ничего не нужно устанавливать и собирать. Языки: узбекский, русский, английский (кнопки вверху).
 
-> **Важно:** это демо. Ответы AI, распознавание фото, вход через Telegram, оплата и суммы по этапам имитируются. Реальных денег и запросов к серверу нет.
+> **Важно:** без подключённого AI это демо: ответы AI, распознавание фото, вход через Telegram, оплата и суммы по этапам имитируются. Реальных денег и запросов к серверу нет.
 
 ### Идея
 AI-платформа для моды: человек описывает идею одежды, AI превращает её в бриф, **код** считает расход ткани, раскладку лекал и цену, платформа подбирает команду (дизайнер, конструктор, цех…) и выводит готовую коллекцию в маркет на предзаказ. Партию шьют, только когда набрались заказы.
@@ -76,6 +85,15 @@ AI-платформа для моды: человек описывает иде�
 3. **Android:** скачайте файл → «Файлы» → `index.html` → открыть в **Chrome**.
 4. **iPhone:** скачанный файл в «Файлах» не работает — откройте ссылку выше в Safari.
 
+### Подключение настоящего AI (локально, n8n + Gemini)
+Без AI прототип работает в демо-режиме. С AI работают три места: **фото → теги и бриф**, **свободный текст → бриф из 9 полей**, **голос** (микрофон, в том числе на узбекском).
+1. n8n → Workflows → **Import from file** → `n8n/neo-ai-workflow.json`.
+2. Откройте ноду «Build Gemini request» и вставьте ключ Gemini в `KEY` (aistudio.google.com/apikey). Не загружайте ключ в GitHub.
+3. Включите воркфлоу (**Active**). Адрес: `http://localhost:5678/webhook/neo-ai`.
+4. В папке репозитория: `python3 -m http.server 8000`, затем откройте `http://localhost:8000/?ai=http://localhost:5678/webhook/neo-ai` (или Профиль → Адрес AI).
+5. **Для телефона:** n8n должен быть доступен из интернета, например `cloudflared tunnel --url http://localhost:5678`. Затем: `https://timco2005.github.io/neo-fashion-prototype/?ai=https://ВАШ-ТУННЕЛЬ.trycloudflare.com/webhook/neo-ai`.
+Голос работает в Chrome. Если AI недоступен, прототип покажет кнопку «Повторить» и демо-результат.
+
 ### Демо-сценарий (5 минут)
 1. **Вход** — Telegram (код для бота) или «Демо-вход», роль «Клиент».
 2. **Вдохновение** — образ из базы или скриншот из Pinterest, AI показывает теги.
@@ -89,7 +107,7 @@ AI-платформа для моды: человек описывает иде�
 
 ### Что есть и чего нет
 **Есть:** все экраны сценария, расчёт по формулам из брифа, скелетон-загрузка, пустые состояния, празднование, 3 языка.
-**Следующий этап:** настоящий AI (Gemini) и голос, настоящий алгоритм раскладки (Shapely), экран ошибки, реальный вход, оплата и доставка.
+**Следующий этап:** настоящий алгоритм раскладки (Shapely), экран ошибки, реальный вход, оплата и доставка.
 
 ---
 
@@ -98,7 +116,7 @@ AI-платформа для моды: человек описывает иде�
 ### What it is
 A clickable mobile-app prototype for the **Fashion × IT × AI** hackathon (Tashkent, 13 December 2026). The whole prototype is one file, `index.html`: nothing to install or build. Languages: Uzbek, Russian, English (buttons at the top).
 
-> **Note:** this is a demo. AI replies, photo recognition, Telegram login, payments and stage amounts are simulated. No real money moves and nothing is sent to a server.
+> **Note:** without AI connected this is a demo: AI replies, photo recognition, Telegram login, payments and stage amounts are simulated. No real money moves and nothing is sent to a server.
 
 ### The idea
 An AI platform for fashion: a person describes a clothing idea, AI turns it into a brief, **code** calculates fabric, cutting layout and price, the platform assembles a team (designer, pattern maker, workshop…) and puts the finished collection on the market as a pre-order. The batch is sewn only once enough orders are in.
@@ -118,6 +136,15 @@ Or download the file:
 3. **Android:** download the file → Files → `index.html` → open with **Chrome**.
 4. **iPhone:** a downloaded file won't run in the Files app — open the link above in Safari.
 
+### Connecting real AI (local, n8n + Gemini)
+Without AI the prototype runs in demo mode. With AI three things are real: **photo → tags and brief**, **free text → 9-field brief**, **voice** (microphone, Uzbek included).
+1. n8n → Workflows → **Import from file** → `n8n/neo-ai-workflow.json`.
+2. Open the "Build Gemini request" node and paste your Gemini key into `KEY` (aistudio.google.com/apikey). Never commit the key to GitHub.
+3. Set the workflow to **Active**. Address: `http://localhost:5678/webhook/neo-ai`.
+4. In the repo folder: `python3 -m http.server 8000`, then open `http://localhost:8000/?ai=http://localhost:5678/webhook/neo-ai` (or Profile → AI address).
+5. **For phones:** n8n must be reachable from the internet, e.g. `cloudflared tunnel --url http://localhost:5678`. Then: `https://timco2005.github.io/neo-fashion-prototype/?ai=https://YOUR-TUNNEL.trycloudflare.com/webhook/neo-ai`.
+Voice works in Chrome. If AI is unavailable, the prototype shows a Retry button and a demo result.
+
 ### Demo script (5 minutes)
 1. **Login** — Telegram (code for the bot) or "Demo login", role: Client.
 2. **Inspiration** — pick a look or upload a Pinterest screenshot; AI shows tags.
@@ -131,7 +158,7 @@ Or download the file:
 
 ### What's in and what's next
 **In:** every screen of the script, formula-based estimate from the brief, skeleton loading, empty states, celebration, 3 languages.
-**Next:** real AI (Gemini) and voice, a real nesting algorithm (Shapely), an error screen, real login, payments and delivery.
+**Next:** a real nesting algorithm (Shapely), an error screen, real login, payments and delivery.
 
 ---
 

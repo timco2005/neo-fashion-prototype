@@ -133,6 +133,11 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 #nav div{display:flex;justify-content:space-between;background:var(--ink);border-radius:30px;padding:6px;box-shadow:0 8px 24px rgba(43,37,41,.25)}
 #nav button{flex:1;min-height:46px;border:none;background:none;color:var(--line);font-weight:600;font-size:12px;border-radius:24px;cursor:pointer;padding:0 4px}
 #nav button.on{background:#fff;color:var(--ink);font-weight:800}
+.aibadge{white-space:nowrap;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--soft);color:var(--mute);vertical-align:middle}.aibadge.on{background:#e8f5ee;color:#1f6b48}
+.typing{color:var(--mute);font-style:italic}
+.loadrow{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;min-height:60px}
+.spin{width:22px;height:22px;border-radius:11px;border:3px solid var(--soft);border-top-color:var(--pink);animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.mic.rec{background:var(--ink);animation:pulse 1s ease infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,0,74,.25)}}
 </style>
 </head>
 <body>
@@ -147,6 +152,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 <script>
 const D = {
 ru: {
+aiLoading:"AI анализирует фото…", aiReal:"Распознано AI (Gemini)", aiFail:"AI сейчас недоступен — показан демо-результат", retry:"Повторить", typing:"AI думает…", aiOn:"AI подключён", aiOff:"демо", aiUrl:"Адрес AI (вебхук n8n)", aiUrlHint:"Например http://localhost:5678/webhook/neo-ai — оставьте пустым для демо-режима", save:"Сохранить", saved2:"Сохранено", voiceNo:"Голосовой ввод не поддерживается в этом браузере — откройте в Chrome.", listening:"Слушаю…", aiFilled:"Заполнено полей брифа: {n} из 9.",
 m:"м", kg:"кг", sum:"сум", mln:"млн", pcs:"шт.", d:"дн.", cm:"см",
 tag:"Опишите идею — получите расчёт, команду и продажи в одном месте", tg:"Войти через Telegram", demoLogin:"Демо-вход",
 codeTitle:"Отправьте код боту", codeHint:"Откройте @neo_fashion_uz_bot и отправьте этот код", waiting:"Ждём подтверждения…", confirmed:"Подтверждено",
@@ -187,6 +193,7 @@ profTitle:"Профиль", roleNow:"Текущая роль", switchRole:"См�
 back:"← Назад"
 },
 uz: {
+aiLoading:"AI rasmni tahlil qilmoqda…", aiReal:"AI aniqladi (Gemini)", aiFail:"AI hozir ishlamayapti — demo natija ko'rsatildi", retry:"Qayta urinish", typing:"AI o'ylamoqda…", aiOn:"AI ulangan", aiOff:"demo", aiUrl:"AI manzili (n8n vebhuk)", aiUrlHint:"Masalan http://localhost:5678/webhook/neo-ai — demo rejim uchun bo'sh qoldiring", save:"Saqlash", saved2:"Saqlandi", voiceNo:"Bu brauzerda ovozli kiritish ishlamaydi — Chrome'da oching.", listening:"Tinglayapman…", aiFilled:"Brif maydonlari to'ldirildi: {n} / 9.",
 m:"m", kg:"kg", sum:"so'm", mln:"mln", pcs:"dona", d:"kun", cm:"sm",
 tag:"G'oyangizni ayting — hisob, jamoa va savdo bitta joyda", tg:"Telegram orqali kirish", demoLogin:"Demo kirish",
 codeTitle:"Kodni botga yuboring", codeHint:"@neo_fashion_uz_bot ni oching va shu kodni yuboring", waiting:"Tasdiq kutilmoqda…", confirmed:"Tasdiqlandi",
@@ -227,6 +234,7 @@ profTitle:"Profil", roleNow:"Joriy rol", switchRole:"Rolni almashtirish", myProj
 back:"← Orqaga"
 },
 en: {
+aiLoading:"AI is analysing the photo…", aiReal:"Recognised by AI (Gemini)", aiFail:"AI is unavailable right now — showing a demo result", retry:"Retry", typing:"AI is thinking…", aiOn:"AI connected", aiOff:"demo", aiUrl:"AI address (n8n webhook)", aiUrlHint:"For example http://localhost:5678/webhook/neo-ai — leave empty for demo mode", save:"Save", saved2:"Saved", voiceNo:"Voice input isn't supported in this browser — open it in Chrome.", listening:"Listening…", aiFilled:"Brief fields filled: {n} of 9.",
 m:"m", kg:"kg", sum:"UZS", mln:"M", pcs:"pcs", d:"d", cm:"cm",
 tag:"Describe your idea — get the estimate, the team and sales in one place", tg:"Log in with Telegram", demoLogin:"Demo login",
 codeTitle:"Send the code to the bot", codeHint:"Open @neo_fashion_uz_bot and send this code", waiting:"Waiting for confirmation…", confirmed:"Confirmed",
@@ -272,7 +280,10 @@ const S = {lang:'ru', scr:'login', lstep:'start', role:0, itab:'base', pin:-1, o
   fabric:0, color:0, print:0, printImg:null, text:'', patch:0, fromB:false,
   step:0, ans:[], extra:[], calcLoading:false, viz:null,
   tteam:'cand', cand:[0,0,0,0], cnt:[null,null,null,null], pro:-1, ms:['review','wait','wait','wait'], cel:null,
-  mk:'retail', q:'', filt:-1, rfq:false, offer:-1, pool:false, ordered:false, size:'L'};
+  mk:'retail', q:'', filt:-1, rfq:false, offer:-1, pool:false, ordered:false, size:'L',
+  aiState:null, aiTags:[], aiSum:'', typing:false, urlSaved:false};
+let AI_URL = '';
+try { AI_URL = new URLSearchParams(location.search).get('ai') || localStorage.getItem('neoAI') || ''; } catch (e) {}
 const view = document.getElementById('view'), nav = document.getElementById('nav'), layer = document.getElementById('layer');
 const t = k => D[S.lang][k];
 const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -300,6 +311,56 @@ function calc() {
   return {qty, w, m, kg, simpleM, savedKg, days, term, total: qty * 77400, st};
 }
 const brief = () => ({item: opt(0), qty: [20,50,100,300][A(1)], fabric: opt(2), w: opt(3), color: opt(4), size: opt(5), logo: opt(6), budget: opt(7), term: opt(8)});
+
+// ---- real AI through the n8n webhook ----
+async function ai(body) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 30000);
+  try {
+    const r = await fetch(AI_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...body, lang: S.lang}), signal: c.signal});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'AI error');
+    return j;
+  } finally { clearTimeout(tm); }
+}
+const shrink = url => new Promise(res => {
+  const im = new Image();
+  im.onload = () => { const k = Math.min(1, 1024 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .85)); };
+  im.onerror = () => res(url); im.src = url;
+});
+const FIELDS = ['item','qty','fabric','width','color','size','logo','budget','term'], MAXI = [3,3,3,2,3,2,2,2,2];
+function applyBrief(r) {
+  let n = 0;
+  FIELDS.forEach((k, i) => {
+    let v = r[k];
+    if (v === null || v === undefined || v === '') return;
+    if (k === 'qty') { const q = +v; if (!q) return; v = [20,50,100,300].reduce((b, x, j, arr) => Math.abs(x - q) < Math.abs(arr[b] - q) ? j : b, 0); }
+    v = +v; if (!Number.isInteger(v) || v < 0 || v > MAXI[i]) return;
+    S.ans[i] = v; n++;
+  });
+  if (Number.isInteger(r.color) && r.color >= 0 && r.color < 4) S.color = r.color;
+  if (r.fabric === 3) S.fabric = 3; else if (Number.isInteger(r.fabric)) S.fabric = [0,0,2][r.fabric] ?? 0;
+  return n;
+}
+const nextMissing = () => { for (let i = 0; i < 9; i++) if (S.ans[i] === undefined) return i; return 9; };
+const filled = () => S.ans.filter(x => x !== undefined).length;
+async function analyzePhoto() {
+  S.sheet = true;
+  if (!AI_URL) { S.aiState = 'demo'; render(); return; }
+  S.aiState = 'loading'; render();
+  try { const r = await ai({mode: 'photo', image: await shrink(S.own)}); S.aiTags = Array.isArray(r.tags) ? r.tags.slice(0, 6) : []; S.aiSum = r.summary || ''; applyBrief(r); S.aiState = 'real'; }
+  catch (e) { S.aiState = 'fail'; }
+  render();
+}
+async function sendText(text) {
+  S.extra.push({me: text});
+  if (!AI_URL) { S.extra.push({ai: t('demoReply')}); render(false); return; }
+  S.typing = true; render(false);
+  try { const r = await ai({mode: 'text', text}); applyBrief(r); S.step = nextMissing(); S.extra.push({ai: (r.reply ? r.reply + ' ' : '') + f(t('aiFilled'), {n: filled()})}); }
+  catch (e) { S.extra.push({ai: t('aiFail'), retry: text}); }
+  S.typing = false; render(false);
+}
 
 // ---- small pieces ----
 const shirt = (fill, size, inner = '') => `<svg width="${size}" height="${size}" viewBox="0 0 220 220" aria-hidden="true"><path d="${TS}" fill="${fill}"/>${inner}</svg>`;
@@ -350,7 +411,9 @@ SCR.build = () => {
 SCR.chat = () => {
   const msgs = [`<div class="ai">${t('hello')}</div>`];
   if (S.fromB) msgs.push(`<div class="ai">${t('fromBuilder')}</div>`);
-  for (let i = 0; i < Math.min(S.step, 9); i++) msgs.push(`<div class="ai">${esc(t('q')[i])}</div>`, `<div class="me">${esc(opt(i))}</div>`);
+  for (let i = 0; i < 9; i++) if (S.ans[i] !== undefined && i !== S.step) msgs.push(`<div class="ai">${esc(t('q')[i])}</div>`, `<div class="me">${esc(opt(i))}</div>`);
+  S.extra.forEach(x => msgs.push(x.me ? `<div class="me">${esc(x.me)}</div>` : `<div class="ai">${esc(x.ai)}${x.retry ? `<br><button class="linkish left" data-a="retryText" data-v="${esc(x.retry)}">${t('retry')}</button>` : ''}</div>`));
+  if (S.typing) msgs.push(`<div class="ai typing">${t('typing')}</div>`);
   if (S.step < 9) {
     msgs.push(`<div class="ai">${esc(t('q')[S.step])}</div>`);
     msgs.push(`<div class="chips">${t('opts')[S.step].map((o, i) => `<button class="chip${i === DEF[S.step] ? ' rec' : ''}" data-a="ans" data-v="${i}">${esc(o)}${i === DEF[S.step] ? ' · ' + t('rec') : ''}</button>`).join('')}</div>`);
@@ -359,12 +422,11 @@ SCR.chat = () => {
     msgs.push(`<div class="card summary"><b>${t('sumTitle')}</b>${t('stepNames').map((n, i) => `<div class="kv"><span>${esc(n)}</span><b>${esc(opt(i))}</b></div>`).join('')}
       <span class="note">${t('sumAsk')}</span><div class="row2"><button class="ghost" data-a="redo">${t('redo')}</button><button class="btn" data-a="yes">${t('yes')}</button></div></div>`);
   }
-  S.extra.forEach(x => msgs.push(`<div class="me">${esc(x)}</div><div class="ai">${t('demoReply')}</div>`));
   const n = Math.min(S.step + 1, 9);
-  return `<div class="chatwrap"><div class="top"><div class="row"><h1 class="h22">${t('navStudio')}</h1><span class="sub">${f(t('stepOf'), {n})} · ${esc(t('stepNames')[n - 1])}</span></div>
+  return `<div class="chatwrap"><div class="top"><div class="row"><h1 class="h22">${t('navStudio')} <span class="aibadge ${AI_URL ? 'on' : ''}">${AI_URL ? t('aiOn') : t('aiOff')}</span></h1><span class="sub">${f(t('stepOf'), {n})} · ${esc(t('stepNames')[n - 1])}</span></div>
     <div class="bar"><div style="width:${S.step >= 9 ? 100 : n / 9 * 100}%"></div></div></div>
     <div class="chat" id="chat">${msgs.join('')}</div>
-    <div class="input"><label for="msg" class="sr">msg</label><input id="msg" placeholder="${t('msgPh')}"><button class="mic" aria-label="${t('mic')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button></div></div>`;
+    <div class="input"><label for="msg" class="sr">msg</label><input id="msg" placeholder="${t('msgPh')}"><button class="mic" data-a="mic" aria-label="${t('mic')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button></div></div>`;
 };
 SCR.calc = () => {
   if (S.calcLoading) return `<div class="pad"><div class="sub">${t('calcing')}</div><div class="sk" style="height:34px;width:50%"></div><div class="sk" style="height:30px"></div>
@@ -457,14 +519,21 @@ SCR.pre = () => {
 SCR.profile = () => `<div class="pad"><h1>${t('profTitle')}</h1>
   <div class="card row"><div class="av big-av">T</div><div class="grow"><b>Demo</b><span class="mut">${t('roleNow')}: ${esc(t('roles')[S.role])}</span></div></div>
   <div class="card list"><button data-a="go" data-v="proc">${t('myProj')} <span>1</span></button><button data-a="go" data-v="pre">${t('myOrders')} <span>${S.ordered ? 1 : 0}</span></button><button data-a="mk2">${t('sellerPanel')} <span>→</span></button></div>
+  <div class="card g8"><label class="small" for="aiUrlIn">${t('aiUrl')}</label><input id="aiUrlIn" class="txt" inputmode="url" placeholder="http://localhost:5678/webhook/neo-ai" value="${esc(AI_URL)}"><span class="note">${t('aiUrlHint')}</span>
+    <button class="btn small" data-a="saveUrl">${S.urlSaved ? '✓ ' + t('saved2') : t('save')}</button></div>
   <button class="ghost" data-a="switchRole">${t('switchRole')}</button><button class="linkish" data-a="restart">${t('restart')}</button></div>`;
 
 // ---- overlays ----
 function overlay() {
   let h = '';
   if (S.scr === 'ideas' && S.sheet) {
-    const tags = S.pin >= 0 && S.itab === 'base' ? t('tags')[S.pin] : t('ownTags');
-    h = `<div class="sheet"><div class="row"><b class="s16">${t('aiSees')}</b><button class="linkish" data-a="closeSheet">${t('close')}</button></div><div class="chips tight">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="unit">${t('aiDemo')}</span><button class="btn" data-a="go" data-v="build">${t('toBuilder')}</button></div>`;
+    const own = S.itab === 'own';
+    const st = own ? S.aiState : null;
+    const tags = st === 'real' ? S.aiTags : own ? t('ownTags') : t('tags')[S.pin];
+    const body = st === 'loading' ? `<div class="loadrow"><span class="spin"></span>${t('aiLoading')}</div>`
+      : `<div class="chips tight">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>${st === 'real' && S.aiSum ? `<p class="note">${esc(S.aiSum)}</p>` : ''}
+        ${st === 'fail' ? `<div class="alert bad">${t('aiFail')}</div><button class="ghost sm" data-a="retryPhoto">${t('retry')}</button>` : `<span class="unit">${st === 'real' ? '✓ ' + t('aiReal') : t('aiDemo')}</span>`}`;
+    h = `<div class="sheet"><div class="row"><b class="s16">${t('aiSees')}</b><button class="linkish" data-a="closeSheet">${t('close')}</button></div>${body}${st === 'loading' ? '' : `<button class="btn" data-a="go" data-v="build">${t('toBuilder')}</button>`}</div>`;
   }
   if (S.scr === 'team' && S.pro >= 0) {
     const i = S.pro, b = brief(), cn = S.cnt[i] || {p: Math.round(CANDS[i][2] * 1.15 / 1000) * 1000, d: CANDS[i][3] + 1};
@@ -505,11 +574,11 @@ const ACT = {
   role: v => { S.role = +v; render(); },
   enter: () => go(S.role === 1 ? 'market' : 'ideas'),
   itab: v => { S.itab = v; S.sheet = false; render(); },
-  pin: v => { S.pin = +v; S.sheet = true; const pr = [[0,0],[12,0],[0,3],[3,0],[0,3],[2,1]][+v]; S.color = pr[0]; S.fabric = pr[1]; render(); },
+  pin: v => { S.pin = +v; S.sheet = true; S.aiState = null; const pr = [[0,0],[12,0],[0,3],[3,0],[0,3],[2,1]][+v]; S.color = pr[0]; S.fabric = pr[1]; render(); },
   closeSheet: () => { S.sheet = false; render(); },
   fab: v => { S.fabric = +v; render(); }, col: v => { S.color = +v; render(); }, prt: v => { S.print = +v; render(); }, pat: v => { S.patch = +v; render(); },
   toChat: () => { S.fromB = true; go('chat'); },
-  ans: v => { S.ans[S.step] = +v; S.step++; render(false); },
+  ans: v => { S.ans[S.step] = +v; S.step = nextMissing(); render(false); },
   redo: () => { S.step = 0; S.ans = []; render(false); },
   yes: () => { S.calcLoading = true; go('calc'); later(900, () => S.calcLoading = false); },
   viz: v => { S.viz = +v; render(); },
@@ -527,6 +596,20 @@ const ACT = {
   size: v => { S.size = v; render(); }, order: () => { S.ordered = true; render(); },
   mk2: () => { S.mk = 'whole'; go('market'); },
   switchRole: () => { S.lstep = 'role'; go('login'); },
+  retryPhoto: () => analyzePhoto(),
+  retryText: v => { S.extra = S.extra.filter(x => x.retry !== v); S.extra.pop(); sendText(v); },
+  saveUrl: () => { AI_URL = document.getElementById('aiUrlIn').value.trim(); try { localStorage.setItem('neoAI', AI_URL); } catch (e) {} S.urlSaved = true; render(); },
+  mic: () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { S.extra.push({ai: t('voiceNo')}); render(false); return; }
+    const rec = new SR(), inp = document.getElementById('msg'), btn = document.querySelector('.mic');
+    rec.lang = {uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US'}[S.lang]; rec.interimResults = true;
+    inp.value = ''; inp.placeholder = t('listening'); btn.classList.add('rec');
+    rec.onresult = e => { inp.value = Array.from(e.results).map(r => r[0].transcript).join(''); };
+    rec.onerror = () => {};
+    rec.onend = () => { btn.classList.remove('rec'); inp.placeholder = t('msgPh'); if (inp.value.trim()) sendText(inp.value.trim()); };
+    try { rec.start(); } catch (e) { btn.classList.remove('rec'); }
+  },
   restart: () => location.reload()
 };
 document.addEventListener('click', e => {
@@ -535,7 +618,7 @@ document.addEventListener('click', e => {
 });
 const readImg = (input, cb) => { const fl = input.files && input.files[0]; if (!fl) return; const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(fl); };
 document.addEventListener('change', e => {
-  if (e.target.id === 'ownFile') readImg(e.target, u => { S.own = u; render(); later(700, () => S.sheet = true); });
+  if (e.target.id === 'ownFile') readImg(e.target, u => { S.own = u; analyzePhoto(); });
   if (e.target.id === 'printFile') readImg(e.target, u => { S.printImg = u; S.print = 1; render(); });
 });
 document.addEventListener('input', e => {
@@ -543,7 +626,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'mkq') { S.q = e.target.value; document.getElementById('mkList').innerHTML = mkList(); }
 });
 document.addEventListener('keydown', e => {
-  if (e.target.id === 'msg' && e.key === 'Enter' && e.target.value.trim()) { S.extra.push(e.target.value.trim()); render(false); }
+  if (e.target.id === 'msg' && e.key === 'Enter' && e.target.value.trim()) sendText(e.target.value.trim());
 });
 render();
 }
