@@ -2,6 +2,9 @@
 
 **[O'zbekcha](#ozbekcha) · [Русский](#русский) · [English](#english)**
 
+### ▶ Open the prototype · Prototipni ochish · Открыть прототип
+**https://timco2005.github.io/neo-fashion-prototype/** — telefon va kompyuterda, yuklab olmasdan / на телефоне и компьютере без скачивания / on phone and computer, no download
+
 `index.html` — bitta fayl / один файл / one file. No install, no build, no internet needed (internet only loads the font).
 
 ---
@@ -23,10 +26,13 @@ Moda uchun AI-platforma: odam kiyim g'oyasini aytadi, AI uni brifga aylantiradi,
 | O'z brendlari kam | eksportning 28%i ip-kalava | G'oyadan mahalliy sexdagi o'z partiyangizgacha |
 
 ### Qanday ochish
+**Eng osoni:** havolani oching — https://timco2005.github.io/neo-fashion-prototype/ (iPhone, Android, kompyuter, yuklab olmasdan).
+
+Yoki faylni yuklab oling:
 1. GitHub'da yashil **Code** tugmasi → **Download ZIP**, yoki `index.html` faylini oching → **Download raw file**.
 2. **Kompyuter (Windows, Mac):** faylni ikki marta bosing — brauzerda ochiladi.
 3. **Android:** faylni yuklab oling → «Fayllar» → `index.html` → **Chrome** bilan oching.
-4. **iPhone:** «Fayllar» ilovasi va Telegram ko'rish oynasi skriptlarni ishga tushirmaydi — faqat birinchi ekran ko'rinadi. iPhone'da prototipni havola orqali Safari'da oching yoki kompyuterda ko'rsating.
+4. **iPhone:** yuklab olingan fayl «Fayllar» ilovasida ishlamaydi — yuqoridagi havolani Safari'da oching.
 
 ### Demo ssenariy (5 daqiqa)
 1. **Kirish** — Telegram (botga kod) yoki «Demo kirish», rol: Mijoz.
@@ -62,10 +68,13 @@ AI-платформа для моды: человек описывает иде�
 | Мало своих брендов | 28% экспорта — пряжа | От идеи до своей партии в местном цехе |
 
 ### Как открыть
+**Проще всего:** откройте ссылку — https://timco2005.github.io/neo-fashion-prototype/ (iPhone, Android, компьютер, без скачивания).
+
+Или скачайте файл:
 1. На GitHub зелёная кнопка **Code** → **Download ZIP**, или откройте `index.html` → **Download raw file**.
 2. **Компьютер (Windows, Mac):** двойной клик по файлу — откроется в браузере.
 3. **Android:** скачайте файл → «Файлы» → `index.html` → открыть в **Chrome**.
-4. **iPhone:** приложение «Файлы» и превью в Telegram не запускают скрипты — будет виден только первый экран. На iPhone открывайте прототип по ссылке в Safari или показывайте с компьютера.
+4. **iPhone:** скачанный файл в «Файлах» не работает — откройте ссылку выше в Safari.
 
 ### Демо-сценарий (5 минут)
 1. **Вход** — Telegram (код для бота) или «Демо-вход», роль «Клиент».
@@ -101,10 +110,13 @@ An AI platform for fashion: a person describes a clothing idea, AI turns it into
 | Few local brands | 28% of exports are yarn | From idea to your own batch at a local workshop |
 
 ### How to open
+**Easiest:** open the link — https://timco2005.github.io/neo-fashion-prototype/ (iPhone, Android, computer, no download).
+
+Or download the file:
 1. On GitHub: green **Code** button → **Download ZIP**, or open `index.html` → **Download raw file**.
 2. **Computer (Windows, Mac):** double-click the file — it opens in your browser.
 3. **Android:** download the file → Files → `index.html` → open with **Chrome**.
-4. **iPhone:** the Files app and Telegram's preview don't run scripts, so only the first screen shows. On iPhone, open the prototype via its link in Safari, or demo it from a computer.
+4. **iPhone:** a downloaded file won't run in the Files app — open the link above in Safari.
 
 ### Demo script (5 minutes)
 1. **Login** — Telegram (code for the bot) or "Demo login", role: Client.
