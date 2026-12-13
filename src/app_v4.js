@@ -7,8 +7,8 @@ const EARN = [250000, 120000, 300000];
 const AUTHORS = [['Madina R.', 3], ['Aziz T.', 4], ['Nodira S.', 3], ['Bekzod U.', 7], ['Kamola Y.', 5], ['Nur Tikuv', 7]];
 Object.assign(NAVMAP, {jobs: 'jobs', earn: 'earn'});
 function navItems() {
-  return isPro() ? [['jobs', 'navJobs'], ['ideas', 'navFeed'], ['earn', 'navEarn'], ['profile', 'navProfile']]
-                 : [['market', 'navMarket'], ['ideas', 'navStudio'], ['proc', 'navProj'], ['profile', 'navProfile']];
+  return isPro() ? [['jobs', 'navJobs'], ['ideas', 'navFeed'], ['catalog', 'navCat'], ['earn', 'navEarn'], ['profile', 'navProfile']]
+                 : [['market', 'navMarket'], ['ideas', 'navStudio'], ['catalog', 'navCat'], ['proc', 'navProj'], ['profile', 'navProfile']];
 }
 const proBriefFor = () => { const r = PRO(S); return r === 2 ? t('proBrief2')[0] : r === 5 ? t('proBrief2')[1] : t('proBrief')[[0, 1, 0, 3, 2, 0][r]]; };
 const earnList = () => {
@@ -79,7 +79,7 @@ function extraOverlay(h) {
       <div class="kv"><span>${t('yourPart')}</span><b>${num(BASE[PRO(S)] * MULT[j])} ${t('sum')}</b></div>
       <button class="btn" data-a="take" data-v="${j}">${t('take')}</button></div>`;
   }
-  return h;
+  return typeof extraOverlay5 === 'function' ? extraOverlay5(h) : h;
 }
 Object.assign(ACT, {
   take: v => { S.taken[+v] = true; S.jobBrief = -1; render(); },

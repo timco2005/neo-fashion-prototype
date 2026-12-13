@@ -1,0 +1,58 @@
+// v5: catalogue of companies and specialists, direct messages, teams
+Object.assign(D.ru, {
+navCat:"Каталог", catTitle:"Каталог", catSub:"Предприятия и специалисты моды Узбекистана", tFirms:"Предприятия", tPros:"Специалисты", tMsgs:"Сообщения",
+pricing:"Размещение в каталоге бесплатно. Pro для предприятий — место в топе, баннер «реклама возможностей» и аналитика — платно.",
+adLabel:"Реклама", promoted:"Pro · продвигается", demoData:"Названия и цифры — демо-данные",
+cities:["Ташкент","Андижан","Маргилан","Наманган","Ташкент"],
+firmTypes:["Швейный цех","Фабрика полного цикла","Атлас и адрас","Униформа","Печать и вышивка"],
+firmSpec:["Трикотаж: футболки, худи, свитшоты","Ткань и пошив под одной крышей","Национальные ткани ручной работы","Школьная и рабочая форма","DTF-печать, вышивка, шевроны"],
+firmEquipV:["24 машины, 6 оверлоков, DTF-принтер","Вязальные машины, красильня, 120 швейных машин","Ручные станки, 8 швейных машин","40 машин, автоматический раскрой","2 DTF-принтера, 6-головая вышивальная машина"],
+firmStockV:["Джерси 180 г/м² — 600 м","Кулирка — 2 т, рибана — 300 кг","Адрас — 450 м, атлас — 300 м","Габардин — 900 м","Готовые нашивки — 2 000 шт."],
+firmFree:"Свободно мощностей · эта неделя", firmStock:"В наличии сейчас", firmMoq:"Мин. партия", firmStaff:"Сотрудников", firmEquip:"Оборудование",
+ad:"Silk Road Wear: в декабре свободно 60% мощностей — скидка 10% на партии от 50 шт.",
+more:"Подробнее", reqQuote:"Запросить расчёт", reqSent:"Запрос отправлен — обычно отвечают в течение дня", write:"Написать",
+allRoles:"Все", works:"Образцы работ",
+achiev:["Сдаёт в срок 98%","12 подтверждённых кейсов","Топ месяца","Работает с адрасом","Языки: uz, ru, en"],
+toTeam:"В команду", inTeam2:"В команде", myTeam:"Моя команда", teamEmpty:"Пока пусто — добавляйте специалистов кнопкой «В команду» или из переписки", teamReady:"Команда может брать заказы «под ключ»", teamJobs:"Командные заказы",
+msgsEmpty:"Сообщений пока нет", msgsEmptyS:"Напишите специалисту или предприятию из каталога", dmPh:"Сообщение…", send2:"Отправить",
+quick:["Здравствуйте! Есть заказ на 50 футболок — свободны?","Пришлю бриф, посмотрите?","Давайте соберём команду под заказ"],
+autoReply:["Здравствуйте! Да, свободны с 15-го. Пришлите бриф.","Бриф изучили — свою часть сделаем за 3 дня.","Договорились, добавляйте в команду."]
+});
+Object.assign(D.uz, {
+navCat:"Katalog", catTitle:"Katalog", catSub:"O'zbekiston moda korxonalari va mutaxassislari", tFirms:"Korxonalar", tPros:"Mutaxassislar", tMsgs:"Xabarlar",
+pricing:"Katalogga joylash bepul. Korxonalar uchun Pro — topda o'rin, «imkoniyatlar reklamasi» banneri va analitika — pullik.",
+adLabel:"Reklama", promoted:"Pro · targ'ib qilinmoqda", demoData:"Nomlar va raqamlar — demo ma'lumot",
+cities:["Toshkent","Andijon","Marg'ilon","Namangan","Toshkent"],
+firmTypes:["Tikuv sexi","To'liq siklli fabrika","Atlas va adras","Forma","Bosma va kashta"],
+firmSpec:["Trikotaj: futbolka, xudi, svitshot","Mato va tikuv bir joyda","Qo'lda to'qilgan milliy matolar","Maktab va ish formasi","DTF bosma, kashta, shevronlar"],
+firmEquipV:["24 mashina, 6 overlok, DTF-printer","To'quv mashinalari, bo'yoqxona, 120 tikuv mashinasi","Qo'l dastgohlari, 8 tikuv mashinasi","40 mashina, avtomatik kroy","2 DTF-printer, 6 boshli kashta mashinasi"],
+firmStockV:["Jersey 180 g/m² — 600 m","Kulirka — 2 t, ribana — 300 kg","Adras — 450 m, atlas — 300 m","Gabardin — 900 m","Tayyor nashivkalar — 2 000 dona"],
+firmFree:"Bo'sh quvvat · shu hafta", firmStock:"Hozir mavjud", firmMoq:"Min. partiya", firmStaff:"Xodimlar", firmEquip:"Uskunalar",
+ad:"Silk Road Wear: dekabrda quvvatning 60%i bo'sh — 50 donadan partiyaga 10% chegirma.",
+more:"Batafsil", reqQuote:"Hisob so'rash", reqSent:"So'rov yuborildi — odatda bir kun ichida javob berishadi", write:"Yozish",
+allRoles:"Hammasi", works:"Ish namunalari",
+achiev:["Muddatida topshiradi 98%","12 ta tasdiqlangan keys","Oy topi","Adras bilan ishlaydi","Tillar: uz, ru, en"],
+toTeam:"Jamoaga", inTeam2:"Jamoada", myTeam:"Mening jamoam", teamEmpty:"Hozircha bo'sh — mutaxassislarni «Jamoaga» tugmasi yoki yozishmadan qo'shing", teamReady:"Jamoa «kalit topshirish» buyurtmalarini olishi mumkin", teamJobs:"Jamoaviy buyurtmalar",
+msgsEmpty:"Hozircha xabar yo'q", msgsEmptyS:"Katalogdagi mutaxassis yoki korxonaga yozing", dmPh:"Xabar…", send2:"Yuborish",
+quick:["Assalomu alaykum! 50 ta futbolkaga buyurtma bor — bo'shmisiz?","Brifni yuboraman, ko'rib chiqasizmi?","Buyurtma uchun jamoa yig'aylik"],
+autoReply:["Assalomu alaykum! Ha, 15-dan bo'shman. Brifni yuboring.","Brifni ko'rdim — o'z qismimni 3 kunda qilaman.","Roziman, jamoaga qo'shing."]
+});
+Object.assign(D.en, {
+navCat:"Catalog", catTitle:"Catalog", catSub:"Uzbekistan's fashion companies and specialists", tFirms:"Companies", tPros:"Specialists", tMsgs:"Messages",
+pricing:"Listing is free. Pro for companies — a top spot, a “capabilities ad” banner and analytics — is paid.",
+adLabel:"Ad", promoted:"Pro · promoted", demoData:"Names and figures are demo data",
+cities:["Tashkent","Andijan","Margilan","Namangan","Tashkent"],
+firmTypes:["Sewing workshop","Full-cycle factory","Atlas and adras","Uniforms","Printing and embroidery"],
+firmSpec:["Knitwear: T-shirts, hoodies, sweatshirts","Fabric and sewing under one roof","Hand-woven national fabrics","School and work uniforms","DTF printing, embroidery, patches"],
+firmEquipV:["24 machines, 6 overlockers, DTF printer","Knitting machines, dye house, 120 sewing machines","Hand looms, 8 sewing machines","40 machines, automated cutting","2 DTF printers, 6-head embroidery machine"],
+firmStockV:["Jersey 180 g/m² — 600 m","Single jersey — 2 t, rib — 300 kg","Adras — 450 m, atlas — 300 m","Gabardine — 900 m","Ready patches — 2,000 pcs"],
+firmFree:"Free capacity · this week", firmStock:"In stock now", firmMoq:"Min. batch", firmStaff:"Staff", firmEquip:"Equipment",
+ad:"Silk Road Wear: 60% of capacity free in December — 10% off batches of 50+.",
+more:"Details", reqQuote:"Request a quote", reqSent:"Request sent — they usually reply within a day", write:"Message",
+allRoles:"All", works:"Work samples",
+achiev:["On time 98%","12 verified cases","Top of the month","Works with adras","Languages: uz, ru, en"],
+toTeam:"Add to team", inTeam2:"In the team", myTeam:"My team", teamEmpty:"Empty for now — add specialists with “Add to team” or from a chat", teamReady:"The team can take end-to-end orders", teamJobs:"Team orders",
+msgsEmpty:"No messages yet", msgsEmptyS:"Message a specialist or a company from the catalog", dmPh:"Message…", send2:"Send",
+quick:["Hi! I have an order for 50 T-shirts — are you free?","I'll send the brief, can you take a look?","Let's put a team together for this order"],
+autoReply:["Hi! Yes, I'm free from the 15th. Send the brief.","Looked at the brief — I can do my part in 3 days.","Agreed, add me to the team."]
+});

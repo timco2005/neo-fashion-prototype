@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEO FASHION · прототип</title>
+<meta name="claude:search" content="Clickable phone-app prototype for a fashion platform: Telegram or demo login with role choice, inspiration tiles and photo upload, a T-shirt design builder, a 9-step AI brief chat, fabric and price estimate with layout comparison, production stages with timeline, team invites with counter-offers and milestone approval, and a market with search, filters, wholesale requests, pool orders and pre-order. Pink and graphite mobile UI with Uzbek, Russian and English switch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--pink:#e0004a;--pink-d:#b8003d;--ink:#2B2529;--mute:#6b5f65;--bg:#fff7f8;--line:#f7cad0;--soft:#fae0e4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#efe6e9;display:flex;justify-content:center;align-items:center;min-height:100vh}
+button,input{font-family:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.phone{width:390px;height:844px;max-height:100vh;background:var(--bg);border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(43,37,41,.18);position:relative}
+@media (max-width:500px){body{background:var(--bg);align-items:stretch}.phone{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}}
+.langbar{position:absolute;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.langbar b{font-size:13px;letter-spacing:.06em}
+.langbar div{display:flex;background:var(--soft);border-radius:18px;padding:3px}
+.langbar button{border:none;background:none;font-weight:700;font-size:12px;min-width:42px;min-height:34px;border-radius:15px;cursor:pointer}
+.langbar button.on{background:var(--ink);color:#fff}
+#view{position:absolute;top:48px;left:0;right:0;bottom:0;overflow-y:auto;animation:in .22s ease}
+#view.withnav{padding-bottom:84px}
+#view.fixed{overflow:hidden}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.pad{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:100%}
+.pad.center{justify-content:center;text-align:center;gap:16px}
+h1{margin:0;font-size:24px;font-weight:800}h2{margin:0;font-size:16px;font-weight:800}
+.h22{font-size:22px}.s16{font-size:16px}.s22{font-size:22px!important}.s26{font-size:26px!important}.small{font-size:13px}.grow{flex:1;display:flex;flex-direction:column}
+.sub{font-size:13px;font-weight:600;color:var(--mute)}.mut{font-size:12px;font-weight:600;color:var(--mute)}.note{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}.unit{font-size:13px;color:var(--mute)}.center{text-align:center}
+.acc{color:var(--pink-d)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.btn{min-height:52px;border-radius:26px;background:var(--pink);color:#fff;border:none;font-weight:700;font-size:16px;cursor:pointer;width:100%;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:var(--pink-d)}
+.btn.small{width:auto;min-height:44px;font-size:14px;padding:0 18px}
+.ghost{min-height:48px;border-radius:24px;border:1px solid var(--ink);background:#fff;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.ghost.sm{min-height:44px;font-size:14px}
+.linkish{background:none;border:none;color:var(--pink-d);font-weight:700;font-size:14px;cursor:pointer;min-height:40px;text-decoration:underline}
+.linkish.left{align-self:flex-start;padding:0}.linkish.light{color:#fff;align-self:flex-start;padding:0}
+.back{background:none;border:none;color:var(--mute);font-weight:600;font-size:14px;cursor:pointer;padding:0;min-height:36px;align-self:flex-start}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.tight{gap:6px}.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.scrollx .chip{flex:none}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink);background:#fff;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center}
+.chip.sm{min-height:40px;font-size:13px;padding:0 13px}.chip.sel{background:var(--ink);color:#fff}.chip.rec{border-width:2px;border-color:var(--pink)}.chip.size{width:56px;justify-content:center;font-weight:700}
+.tag{padding:6px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600}.tag.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.card.dark{background:var(--ink);color:#fff}.card.dark .lbl,.card.dark .unit{color:var(--line)}.card.soft{background:var(--soft);font-size:14px;line-height:1.5;font-weight:600}
+.g8{gap:8px}.g10{gap:10px}
+.lbl{font-size:12px;font-weight:600;color:var(--mute)}.big{font-size:24px;font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bar{height:6px;background:var(--soft);border-radius:3px}.bar>div{height:100%;background:var(--pink);border-radius:3px;transition:width .4s}.bar.b8{height:8px}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.txt{min-height:46px;border-radius:14px;border:1px solid var(--line);padding:0 14px;font-weight:600;font-size:16px;background:#fff;width:100%}
+.form{display:flex;flex-direction:column;gap:10px}.form label,label.small{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute)}
+/* login */
+.logo{font-size:44px;font-weight:800;line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.tagline{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}
+.tgbtn{background:#229ED9}.tgbtn:hover{background:#1b86b9}
+.codebox{align-items:center;gap:8px}.code{font-size:34px;font-weight:800;letter-spacing:.12em}.status{font-size:13px;font-weight:700;color:var(--mute)}.status.ok{color:#2f7d5b}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rolec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.rolec b{font-size:14px}.rolec span{font-size:12px;color:var(--mute);font-weight:500}.rolec.sel{border:2px solid var(--ink);padding:11px}
+/* ideas */
+.tabs{display:flex;background:var(--soft);border-radius:22px;padding:4px}
+.tabs button{flex:1;min-height:40px;border:none;background:none;border-radius:18px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:#fff;box-shadow:0 2px 8px rgba(43,37,41,.08)}
+.pins{columns:2;column-gap:10px}
+.pin{break-inside:avoid;margin:0 0 10px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid transparent;cursor:pointer;width:100%;padding:10px}
+.pin.sel{border-color:var(--ink)}.pin span{font-size:12px;font-weight:700;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:12px}
+.drop{border:2px dashed var(--line);border-radius:20px;background:#fff;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.drop img{max-width:100%;max-height:200px;border-radius:12px}.drop label{cursor:pointer}
+/* builder */
+.preview,.hero{background:var(--soft);border-radius:22px;display:flex;justify-content:center;align-items:center;padding:10px;flex-shrink:0;position:relative}
+.hero{min-height:240px}.hero-tag{position:absolute;top:14px;left:14px;border:none;font-weight:700}
+.opt{display:flex;flex-direction:column;gap:8px}.opt b{font-size:13px}
+.sw{width:36px;height:36px;border-radius:18px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw.sel{box-shadow:0 0 0 2px var(--ink)}.sw-sm{gap:6px}.sw-sm .sw{width:28px;height:28px}
+/* chat */
+.chatwrap{display:flex;flex-direction:column;height:100%}
+.top{padding:16px 20px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);background:#fff}
+.chat{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.ai,.me{max-width:82%;padding:11px 14px;font-size:15px;line-height:1.4}
+.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 6px}
+.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 6px 18px}
+.summary{gap:6px}.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px solid var(--soft);padding:4px 0}.kv span{color:var(--mute)}
+.input{padding:10px 16px;display:flex;gap:10px;align-items:center;background:#fff;border-top:1px solid var(--line)}
+.input input{flex:1;min-height:46px;border-radius:23px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-weight:500;font-size:16px}
+.mic{width:48px;height:48px;border-radius:24px;border:none;background:var(--pink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+/* calc */
+.sk{border-radius:16px;background:linear-gradient(90deg,#f6e3e7 25%,#fdf0f2 50%,#f6e3e7 75%);background-size:200% 100%;animation:sh 1.1s linear infinite}.h90{height:90px}
+@keyframes sh{to{background-position:-200% 0}}
+.nest{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.cmp{display:grid;grid-template-columns:86px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:12px;font-weight:600}.cmp div{height:12px;background:var(--soft);border-radius:6px;position:relative}.cmp i{position:absolute;left:0;top:0;bottom:0;background:var(--pink);border-radius:6px}.cmp b{text-align:right}
+.vizrow{display:flex;align-items:center;gap:10px}.vizrow svg{flex:none}
+/* proc */
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--ink);color:#fff;border-radius:18px;padding:14px}
+.totals span{display:block;color:var(--line);font-size:11px;font-weight:600}.totals b{font-size:19px;font-weight:800}
+.alert{border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;line-height:1.45}.alert.bad{background:#fff0e0;color:#8a4a00;border:1px solid #f3c79a}.alert.good{background:#e8f5ee;color:#1f6b48;border:1px solid #b9e0cb}
+.steps{background:#fff;border-radius:18px;padding:4px 14px}
+.step,.ms{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--soft)}.step:last-child,.ms:last-child{border:none}
+.sline{display:flex;align-items:center;gap:10px}.sline b{flex:1;font-size:15px}
+.sline2{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px;align-items:center;padding-left:34px}
+.gantt{height:8px;background:var(--soft);border-radius:4px;position:relative}.gantt i{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:4px}
+.dot{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.dot.done{background:var(--ink);color:#fff}.dot.cur{background:var(--pink);color:#fff}.dot.todo{border:1px solid #c9b8be;color:var(--mute)}
+/* team */
+.cand{gap:10px}.av{width:44px;height:44px;border-radius:22px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pink-d);flex:none}.big-av{width:56px;height:56px;font-size:22px}
+.price{font-weight:800;font-size:14px;text-align:right}.price small{font-weight:600;color:var(--mute);font-size:12px}
+.pill{align-self:flex-start;padding:8px 14px;border-radius:16px;background:var(--soft);font-size:13px;font-weight:700}.pill.ok{background:#e8f5ee;color:#1f6b48}
+.counter{background:var(--soft);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.scrim{position:absolute;inset:0;background:rgba(43,37,41,.35);z-index:8}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(43,37,41,.15);padding:18px 20px 24px;display:flex;flex-direction:column;gap:10px;z-index:9}
+.cel{position:absolute;inset:0;z-index:20;background:rgba(43,37,41,.45);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.celcard{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:pop .35s ease}.celcard b{font-size:20px}.celcard span{font-size:14px;color:var(--mute);line-height:1.45}
+.celicon{width:64px;height:64px;border-radius:32px;background:var(--pink);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.conf i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:.2}}
+/* market */
+.prod{background:#fff;border:none;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer}
+.pimg{background:var(--soft);border-radius:14px;display:flex;justify-content:center;padding:8px;position:relative}
+.badge{position:absolute;top:6px;left:6px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px}
+.prod b{font-size:13px}
+.empty{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.offer{gap:8px}.offer.chosen{outline:2px solid var(--ink)}
+.donebox{background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.donebox span{font-size:13px;color:var(--line)}
+.list{padding:4px 14px}.list button{display:flex;justify-content:space-between;min-height:48px;align-items:center;border:none;background:none;border-bottom:1px solid var(--soft);font-weight:700;font-size:15px;cursor:pointer;padding:0}.list button:last-child{border:none}.list span{color:var(--mute)}
+/* nav: floating capsule in thumb zone */
+#nav{position:absolute;left:14px;right:14px;bottom:14px;z-index:6}
+#nav div{display:flex;justify-content:space-between;background:var(--ink);border-radius:30px;padding:6px;box-shadow:0 8px 24px rgba(43,37,41,.25)}
+#nav button{flex:1;min-height:46px;border:none;background:none;color:var(--line);font-weight:600;font-size:12px;border-radius:24px;cursor:pointer;padding:0 4px}
+#nav button.on{background:#fff;color:var(--ink);font-weight:800}
+.aibadge{white-space:nowrap;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--soft);color:var(--mute);vertical-align:middle}.aibadge.on{background:#e8f5ee;color:#1f6b48}
+.typing{color:var(--mute);font-style:italic}
+.loadrow{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;min-height:60px}
+.spin{width:22px;height:22px;border-radius:11px;border:3px solid var(--soft);border-top-color:var(--pink);animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.mic.rec{background:var(--ink);animation:pulse 1s ease infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,0,74,.25)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{min-height:40px;border-radius:12px;border:1px solid var(--line);background:#e8f5ee;color:#1f6b48;font-weight:700;font-size:13px;cursor:pointer}.day.busy{background:#fff;color:var(--mute);text-decoration:line-through}
+.matchp{background:var(--ink);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;text-align:center;line-height:1.1;flex:none}.matchp small{display:block;font-size:10px;font-weight:600;color:var(--line)}
+.pin .auth{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
+.pin.mine{background:#fff;cursor:default}.pin.mine img{width:100%;border-radius:12px}
+.author{align-items:center}.heart{width:auto;padding:0 14px;flex:none}
+.caserow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.adcard{background:var(--ink);color:#fff;gap:6px}.adcard b{font-size:15px;line-height:1.4}.adcard .linkish{color:#fff}
+.adl{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--pink);color:#fff;padding:3px 8px;border-radius:8px}
+.procard{border:2px solid var(--pink)}.probadge{font-size:11px;font-weight:800;color:var(--pink-d);background:var(--soft);padding:4px 8px;border-radius:10px;white-space:nowrap;flex:none}
+.worksrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wk{background:var(--soft);border-radius:12px;display:flex;justify-content:center;padding:6px}
+.tag.ach{background:#fff8e6;border-color:#f3dc9a;color:#7a5a00}
+.teamcard{border:1px dashed var(--pink)}
+#nav button{font-size:11px;padding:0 2px}
+</style>
+</head>
+<body>
+<noscript><div style="position:fixed;top:0;left:0;right:0;z-index:99;background:#e0004a;color:#fff;padding:14px;font:600 15px sans-serif;text-align:center">Этот просмотрщик не запускает скрипты. Откройте ссылку в Safari или Chrome. / Havolani Safari yoki Chrome'da oching.</div></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="adrasP" width="24" height="40" patternUnits="userSpaceOnUse"><rect width="24" height="40" fill="#e0004a"/><path d="M0 0l12 10 12-10v8L12 18 0 8z" fill="#ffd24d"/><path d="M0 20l12 10 12-10v8L12 38 0 28z" fill="#1f6fb2"/><rect x="0" y="16" width="24" height="3" fill="#fff"/></pattern></defs></svg>
+<div class="phone">
+  <div class="langbar"><b>NEO FASHION</b><div id="langs"><button data-l="uz">UZ</button><button data-l="ru" class="on">RU</button><button data-l="en">EN</button></div></div>
+  <main id="view"><div class="pad center"><div class="logo">NEO<br>FASHION</div><p class="tagline">Загрузка… Если экран не меняется, откройте в Safari или Chrome.</p></div></main>
+  <nav id="nav" style="display:none" aria-label="menu"></nav>
+  <div id="layer"></div>
+</div>
+<script>
+const D = {
+ru: {
+aiLoading:"AI анализирует фото…", aiReal:"Распознано AI (Gemini)", aiFail:"AI сейчас недоступен — показан демо-результат", retry:"Повторить", typing:"AI думает…", aiOn:"AI подключён", aiOff:"демо", aiUrl:"Адрес AI (вебхук n8n)", aiUrlHint:"Например http://localhost:5678/webhook/neo-ai — оставьте пустым для демо-режима", save:"Сохранить", saved2:"Сохранено", voiceNo:"Голосовой ввод не поддерживается в этом браузере — откройте в Chrome.", listening:"Слушаю…", aiFilled:"Заполнено полей брифа: {n} из 9.",
+m:"м", kg:"кг", sum:"сум", mln:"млн", pcs:"шт.", d:"дн.", cm:"см",
+tag:"Опишите идею — получите расчёт, команду и продажи в одном месте", tg:"Войти через Telegram", demoLogin:"Демо-вход",
+codeTitle:"Отправьте код боту", codeHint:"Откройте @neo_fashion_uz_bot и отправьте этот код", waiting:"Ждём подтверждения…", confirmed:"Подтверждено",
+roleTitle:"Кто вы?", roleSub:"Роль можно сменить в профиле", cont:"Продолжить",
+roles:["Клиент","Покупатель","Продавец / бренд","Арт-директор","Конструктор","Стилист","Менеджер","Цех","Розница"],
+roleDesc:["Создаёт проект с AI","Покупает в маркете","Продаёт, отвечает на RFQ","Стиль, кампания","Лекала, тех. пакет","Образ, каталог","Бюджет, сроки, качество","Раскрой и пошив","Магазин и витрина"],
+navMarket:"Маркет", navStudio:"AI-студия", navProj:"Проекты", navProfile:"Профиль",
+ideas:"Вдохновение", ideasSub:"С чего начнём?", tabBase:"Из базы", tabOwn:"Своё фото", uploadHint:"Загрузите скриншот из Pinterest или своё фото, AI разберёт фасон", uploadBtn:"Выбрать фото",
+aiSees:"AI видит:", aiDemo:"Демо: распознавание имитируется", toBuilder:"Настроить в конструкторе", ownDesign:"Собрать свой дизайн", orChat:"или сразу описать словами AI", close:"Закрыть",
+pins:["Оверсайз-футболка","Худи","Платье из адраса","Джинсовка","Рубашка из атласа","Свитшот"],
+tags:[["оверсайз","хлопок","принт на груди"],["худи","футер с начёсом","вышивка"],["платье","адрас","приталенный силуэт"],["куртка","деним","нашивки"],["рубашка","атлас","свободный крой"],["свитшот","футер","надпись"]], ownTags:["свободный силуэт","тёмный цвет","принт на груди"],
+builder:"Конструктор", builderSub:"Демо: показан принцип", bFabric:"Ткань", fabrics:["Хлопок","Джерси","Лён","Атлас / адрас"], bColor:"Цвет · 14 оттенков", bPrint:"Принт на ткани", prints:["Без принта","Своя картинка","Узор"], bText:"Надпись", textPh:"Ваш текст", bPatch:"Нашивка из другого материала", patches:["Нет","Кожа","Деним","Вельвет"], toChat:"Дальше: бриф с AI",
+stepOf:"Шаг {n} / 9", hello:"Здравствуйте! Помогу превратить идею в расчёт и план. Отвечайте кнопками или своими словами.", fromBuilder:"Ваш дизайн учтён — ткань и цвет я подсказал.",
+stepNames:["Изделие","Количество","Ткань","Ширина ткани","Цвет","Размер и крой","Логотип","Бюджет","Срок"],
+q:["Что будем шить?","Сколько штук?","Из какой ткани?","Какая ширина ткани? Если не знаете — выберите самую ходовую.","Какой цвет?","Размеры и крой?","Логотип нужен?","Какой бюджет на всю партию?","К какому сроку нужно?"],
+opts:[["Футболка","Поло","Рубашка","Худи"],["20","50","100","300"],["Хлопковый джерси","Хлопок поплин","Лён","Атлас"],["150 см","160 см","180 см","Не знаю"],["Чёрный","Белый","Розовый","Голубой"],["Микс S–XL","L оверсайз","Стандарт"],["Печать","Вышивка","Без логотипа"],["до 3 млн","3–5 млн","от 5 млн"],["2 недели","3 недели","1 месяц"]],
+rec:"советуем", msgPh:"Напишите или скажите…", mic:"Голосовой ввод", demoReply:"Это демо: выберите вариант кнопкой выше.",
+sumTitle:"Проверьте бриф", sumAsk:"Всё верно?", yes:"Да, считаем", redo:"Изменить",
+calcTitle:"Расчёт", briefOk:"Бриф подтверждён", consumption:"Расход ткани", saving:"Экономия", cost:"Себестоимость, шт.", recPrice:"Рекомендуемая цена",
+nesting:"Раскладка лекал", fabW:"ширина ткани", saved:"сэкономлено", parts:["Перед","Спинка","Рукав","Горловина"], compare:"Сравнение раскладки", simple:"Обычная", optimal:"Оптимальная",
+viz:"Как будет выглядеть", vizHint:"Нажмите цвет — изделие перекрасится", codeNote:"Считает код по формулам, AI только объясняет.", toProc:"Производство: 10 этапов", approx:"Цены примерные · уточняются с цехом", calcing:"Считаем ткань и цену…",
+procTitle:"Производство", term:"Срок", total:"Итого", perPc:"За штуку", warn:"Не успеваем: вы указали {a} дн., нужно минимум {b}. Предложим ускорение или новый срок.", fits:"Укладываемся в ваш срок: {a} дн.",
+stages:["Дизайн","Лекала","Закупка ткани","Образец","Раскрой","Логотип","Пошив","Контроль качества","Упаковка","Доставка"],
+roleShort:["Арт-директор","Конструктор","Менеджер","Цех","Цех","Цех","Цех","Менеджер","Цех","Менеджер"], demoCalc:"Дни и суммы этапов — демо-расчёт", toTeam:"Собрать команду",
+teamTitle:"Команда проекта", tabCand:"Кандидаты", tabMs:"Этапы", invite:"Пригласить", invited:"Ждём ответа…", counterIn:"Встречное предложение", accept:"Принять", decline:"Отклонить", inTeam:"В команде", declined:"Отклонено",
+asPro:"Глазами специалиста", briefFor:"Бриф только для роли «{r}»", counterSend:"Отправить встречное", price:"Цена, сум", daysL:"Срок, дней", moreRoles:"+ ещё 3 роли: стилист, продавец, розница",
+proBrief:["Стиль и логотип: {logo} · цвет: {color} · референсы из «Вдохновения»","Силуэт: {size} · ткань: {fabric}, ширина {w} · раскладка приложена","Партия: {qty} шт. · ткань: {fabric} · логотип: {logo} · срок: {term}","Бюджет: {budget} · срок: {term} · 10 этапов, контроль качества"],
+candRole:["Арт-директор","Конструктор","Цех","Менеджер"], city:"Ташкент",
+ms:["Дизайн","Лекала","Образец","Партия"], msDone:"Принят", msReview:"Сдан на проверку", msWait:"Ожидает", msRet:"На доработке", approve:"Принять этап", ret:"Вернуть", launch:"Выставить на продажу",
+celebMs:"Этап принят!", celebMsSub:"{x} сум переведены исполнителю (демо, реальных денег нет)", celebMk:"Коллекция в маркете!", celebMkSub:"Открыт предзаказ: пошив начнётся, когда наберётся партия", great:"Отлично",
+mkTitle:"Маркет", search:"Поиск по маркету", popular:"Популярное", popTags:["оверсайз","атлас","худи","школьная форма"], filters:["Размер","Цвет","Город","Материал","Рейтинг 4.5+"], tabRetail:"Розница", tabWhole:"Опт · RFQ",
+prods:["Оверсайз-футболка","Платье из адраса","Худи базовое","Рубашка из атласа"], preBadge:"Предзаказ", nothing:"Ничего не нашлось", nothingS:"Попробуйте другое слово или снимите фильтр",
+rfqTitle:"Запрос поставщикам", rfqHint:"Опишите, что нужно, — продавцы пришлют предложения", rfqItem:"Товар", rfqItemV:"Худи с вышивкой", rfqQty:"Количество", rfqBudget:"Бюджет за шт., сум", rfqTerm:"Срок, дней", send:"Отправить запрос",
+emptyT:"Пока нет предложений", emptyS:"Отправьте запрос — обычно отвечают в течение дня", offersT:"Предложения", pick:"Выбрать", picked:"Выбрано", offDays:"{d} дн.",
+poolT:"Пул-заказ", poolS:"3 магазина собирают партию в одном цехе: {n} / 300 шт.", poolJoin:"Присоединиться (+60)", poolJoined:"Вы в пуле",
+preTag:"Предзаказ", prodTitle:"{item} · {color}", prodSub:"{fabric} · шьют в Ташкенте", batch:"Партия набирается", batchNote:"Пошив начнётся, когда наберётся {q} заказов. Не наберётся — деньги вернут.", sizeLbl:"Размер", orderBtn:"Оформить предзаказ", inBatch:"Вы в партии, размер {s}", notify:"Сообщим, когда начнётся пошив.", toMarket:"В маркет",
+profTitle:"Профиль", roleNow:"Текущая роль", switchRole:"Сменить роль", myProj:"Мои проекты", myOrders:"Заказы", sellerPanel:"Панель продавца", logout:"Выйти", restart:"Начать демо заново",
+back:"← Назад"
+},
+uz: {
+aiLoading:"AI rasmni tahlil qilmoqda…", aiReal:"AI aniqladi (Gemini)", aiFail:"AI hozir ishlamayapti — demo natija ko'rsatildi", retry:"Qayta urinish", typing:"AI o'ylamoqda…", aiOn:"AI ulangan", aiOff:"demo", aiUrl:"AI manzili (n8n vebhuk)", aiUrlHint:"Masalan http://localhost:5678/webhook/neo-ai — demo rejim uchun bo'sh qoldiring", save:"Saqlash", saved2:"Saqlandi", voiceNo:"Bu brauzerda ovozli kiritish ishlamaydi — Chrome'da oching.", listening:"Tinglayapman…", aiFilled:"Brif maydonlari to'ldirildi: {n} / 9.",
+m:"m", kg:"kg", sum:"so'm", mln:"mln", pcs:"dona", d:"kun", cm:"sm",
+tag:"G'oyangizni ayting — hisob, jamoa va savdo bitta joyda", tg:"Telegram orqali kirish", demoLogin:"Demo kirish",
+codeTitle:"Kodni botga yuboring", codeHint:"@neo_fashion_uz_bot ni oching va shu kodni yuboring", waiting:"Tasdiq kutilmoqda…", confirmed:"Tasdiqlandi",
+roleTitle:"Siz kimsiz?", roleSub:"Rolni profilda almashtirish mumkin", cont:"Davom etish",
+roles:["Mijoz","Xaridor","Sotuvchi / brend","Art-direktor","Konstruktor","Stilist","Menejer","Sex","Chakana"],
+roleDesc:["AI bilan loyiha yaratadi","Marketdan xarid qiladi","Sotadi, RFQ ga javob beradi","Uslub, kampaniya","Lekalo, tech pack","Obraz, katalog","Byudjet, muddat, sifat","Kroy va tikuv","Do'kon va vitrina"],
+navMarket:"Market", navStudio:"AI Studiya", navProj:"Loyihalar", navProfile:"Profil",
+ideas:"Ilhom", ideasSub:"Nimadan boshlaymiz?", tabBase:"Bazadan", tabOwn:"O'z rasmingiz", uploadHint:"Pinterest skrinshoti yoki o'z rasmingizni yuklang, AI fasonini aniqlaydi", uploadBtn:"Rasm tanlash",
+aiSees:"AI ko'rmoqda:", aiDemo:"Demo: aniqlash taqlid qilinadi", toBuilder:"Konstruktorda sozlash", ownDesign:"O'z dizayningizni yig'ish", orChat:"yoki AI ga so'z bilan tushuntirish", close:"Yopish",
+pins:["Oversize futbolka","Xudi","Adras ko'ylak","Jinsi kurtka","Atlas ko'ylak","Svitshot"],
+tags:[["oversize","paxta","ko'krakda print"],["xudi","tukli futer","kashta"],["ko'ylak","adras","beli ingichka"],["kurtka","denim","nashivkalar"],["ko'ylak","atlas","erkin bichim"],["svitshot","futer","yozuv"]], ownTags:["erkin siluet","to'q rang","ko'krakda print"],
+builder:"Konstruktor", builderSub:"Demo: tamoyil ko'rsatilgan", bFabric:"Mato", fabrics:["Paxta","Jersey","Zig'ir","Atlas / adras"], bColor:"Rang · 14 tus", bPrint:"Matoga print", prints:["Printsiz","O'z rasmingiz","Naqsh"], bText:"Yozuv", textPh:"Matningiz", bPatch:"Boshqa materialdan nashivka", patches:["Yo'q","Teri","Denim","Velvet"], toChat:"Keyingi: AI bilan brif",
+stepOf:"Bosqich {n} / 9", hello:"Salom! G'oyangizni hisob va rejaga aylantiraman. Tugmalar yoki o'z so'zlaringiz bilan javob bering.", fromBuilder:"Dizayningiz hisobga olindi — mato va rangni tavsiya qildim.",
+stepNames:["Kiyim","Miqdor","Mato","Mato eni","Rang","O'lcham va kroy","Logo","Byudjet","Muddat"],
+q:["Nima tikamiz?","Necha dona?","Qaysi matodan?","Mato eni qancha? Bilmasangiz, eng ko'p ishlatiladiganini tanlang.","Qaysi rang?","O'lcham va kroy?","Logo kerakmi?","Butun partiya uchun byudjet?","Qachongacha kerak?"],
+opts:[["Futbolka","Polo","Ko'ylak","Xudi"],["20","50","100","300"],["Paxta jersey","Paxta poplin","Zig'ir","Atlas"],["150 sm","160 sm","180 sm","Bilmayman"],["Qora","Oq","Pushti","Havorang"],["S–XL aralash","L oversize","Standart"],["Bosma","Kashta","Logosiz"],["3 mln gacha","3–5 mln","5 mln dan"],["2 hafta","3 hafta","1 oy"]],
+rec:"tavsiya", msgPh:"Xabar yozing yoki gapiring…", mic:"Ovoz bilan yozish", demoReply:"Bu demo: yuqoridagi tugma bilan tanlang.",
+sumTitle:"Brifni tekshiring", sumAsk:"Hammasi to'g'rimi?", yes:"Ha, hisoblaymiz", redo:"O'zgartirish",
+calcTitle:"Hisob-kitob", briefOk:"Brif tasdiqlandi", consumption:"Mato sarfi", saving:"Tejash", cost:"Tannarx, dona", recPrice:"Tavsiya narx",
+nesting:"Raskladka", fabW:"mato eni", saved:"tejalgan joy", parts:["Old","Orqa","Yeng","Yoqa"], compare:"Raskladkani taqqoslash", simple:"Oddiy", optimal:"Optimal",
+viz:"Qanday ko'rinadi", vizHint:"Rangni bosing — kiyim rangi almashadi", codeNote:"Hisobni kod qiladi, AI faqat tushuntiradi.", toProc:"Ishlab chiqarish: 10 bosqich", approx:"Narxlar taxminiy · sex bilan tasdiqlanadi", calcing:"Mato va narx hisoblanmoqda…",
+procTitle:"Ishlab chiqarish", term:"Muddat", total:"Jami", perPc:"Dona", warn:"Ulgurmaymiz: siz {a} kun dedingiz, kamida {b} kun kerak. Tezlashtirish yoki yangi muddat taklif qilamiz.", fits:"Muddatingizga sig'amiz: {a} kun.",
+stages:["Dizayn","Lekalo","Mato xaridi","Namuna","Kroy","Logo","Tikuv","Sifat nazorati","Qadoqlash","Yetkazish"],
+roleShort:["Art-direktor","Konstruktor","Menejer","Sex","Sex","Sex","Sex","Menejer","Sex","Menejer"], demoCalc:"Bosqich kunlari va summalari — demo hisob", toTeam:"Jamoa yig'ish",
+teamTitle:"Loyiha jamoasi", tabCand:"Nomzodlar", tabMs:"Bosqichlar", invite:"Taklif qilish", invited:"Javob kutilmoqda…", counterIn:"Qarshi taklif", accept:"Qabul qilish", decline:"Rad etish", inTeam:"Jamoada", declined:"Rad etildi",
+asPro:"Mutaxassis ko'zi bilan", briefFor:"Faqat «{r}» roli uchun brif", counterSend:"Qarshi taklif yuborish", price:"Narx, so'm", daysL:"Muddat, kun", moreRoles:"+ yana 3 rol: stilist, sotuvchi, chakana",
+proBrief:["Uslub va logo: {logo} · rang: {color} · «Ilhom»dan referenslar","Siluet: {size} · mato: {fabric}, eni {w} · raskladka ilova qilingan","Partiya: {qty} dona · mato: {fabric} · logo: {logo} · muddat: {term}","Byudjet: {budget} · muddat: {term} · 10 bosqich, sifat nazorati"],
+candRole:["Art-direktor","Konstruktor","Sex","Menejer"], city:"Toshkent",
+ms:["Dizayn","Lekalo","Namuna","Partiya"], msDone:"Qabul qilindi", msReview:"Tekshiruvga topshirildi", msWait:"Kutilmoqda", msRet:"Qayta ishlashda", approve:"Bosqichni qabul qilish", ret:"Qaytarish", launch:"Sotuvga chiqarish",
+celebMs:"Bosqich qabul qilindi!", celebMsSub:"{x} so'm ijrochiga o'tkazildi (demo, haqiqiy pul yo'q)", celebMk:"Kolleksiya marketda!", celebMkSub:"Oldindan buyurtma ochildi: partiya yig'ilganda tikuv boshlanadi", great:"Ajoyib",
+mkTitle:"Market", search:"Marketdan qidirish", popular:"Mashhur", popTags:["oversize","atlas","xudi","maktab formasi"], filters:["O'lcham","Rang","Shahar","Material","Reyting 4.5+"], tabRetail:"Chakana", tabWhole:"Ulgurji · RFQ",
+prods:["Oversize futbolka","Adras ko'ylak","Bazaviy xudi","Atlas ko'ylak"], preBadge:"Oldindan buyurtma", nothing:"Hech narsa topilmadi", nothingS:"Boshqa so'z bilan urinib ko'ring yoki filtrni olib tashlang",
+rfqTitle:"Yetkazib beruvchilarga so'rov", rfqHint:"Nima kerakligini yozing — sotuvchilar taklif yuboradi", rfqItem:"Mahsulot", rfqItemV:"Kashtali xudi", rfqQty:"Miqdor", rfqBudget:"Dona uchun byudjet, so'm", rfqTerm:"Muddat, kun", send:"So'rov yuborish",
+emptyT:"Hali takliflar yo'q", emptyS:"So'rov yuboring — odatda bir kun ichida javob berishadi", offersT:"Takliflar", pick:"Tanlash", picked:"Tanlandi", offDays:"{d} kun",
+poolT:"Pool buyurtma", poolS:"3 do'kon bitta sexda partiya yig'moqda: {n} / 300 dona", poolJoin:"Qo'shilish (+60)", poolJoined:"Siz pooldasiz",
+preTag:"Oldindan buyurtma", prodTitle:"{item} · {color}", prodSub:"{fabric} · Toshkentda tikiladi", batch:"Partiya yig'ilmoqda", batchNote:"{q} ta buyurtma yig'ilgach tikuv boshlanadi. Yig'ilmasa, to'lov qaytariladi.", sizeLbl:"O'lcham", orderBtn:"Oldindan buyurtma berish", inBatch:"Siz partiyadasiz, o'lcham {s}", notify:"Tikuv boshlanganda xabar beramiz.", toMarket:"Marketga",
+profTitle:"Profil", roleNow:"Joriy rol", switchRole:"Rolni almashtirish", myProj:"Loyihalarim", myOrders:"Buyurtmalar", sellerPanel:"Sotuvchi paneli", logout:"Chiqish", restart:"Demoni qaytadan boshlash",
+back:"← Orqaga"
+},
+en: {
+aiLoading:"AI is analysing the photo…", aiReal:"Recognised by AI (Gemini)", aiFail:"AI is unavailable right now — showing a demo result", retry:"Retry", typing:"AI is thinking…", aiOn:"AI connected", aiOff:"demo", aiUrl:"AI address (n8n webhook)", aiUrlHint:"For example http://localhost:5678/webhook/neo-ai — leave empty for demo mode", save:"Save", saved2:"Saved", voiceNo:"Voice input isn't supported in this browser — open it in Chrome.", listening:"Listening…", aiFilled:"Brief fields filled: {n} of 9.",
+m:"m", kg:"kg", sum:"UZS", mln:"M", pcs:"pcs", d:"d", cm:"cm",
+tag:"Describe your idea — get the estimate, the team and sales in one place", tg:"Log in with Telegram", demoLogin:"Demo login",
+codeTitle:"Send the code to the bot", codeHint:"Open @neo_fashion_uz_bot and send this code", waiting:"Waiting for confirmation…", confirmed:"Confirmed",
+roleTitle:"Who are you?", roleSub:"You can change the role in your profile", cont:"Continue",
+roles:["Client","Buyer","Seller / brand","Art director","Pattern maker","Stylist","Manager","Workshop","Retail"],
+roleDesc:["Creates a project with AI","Buys in the market","Sells, answers RFQs","Style, campaign","Patterns, tech pack","Looks, catalogue","Budget, deadlines, QC","Cutting and sewing","Store and display"],
+navMarket:"Market", navStudio:"AI Studio", navProj:"Projects", navProfile:"Profile",
+ideas:"Inspiration", ideasSub:"Where do we start?", tabBase:"From catalog", tabOwn:"Your photo", uploadHint:"Upload a Pinterest screenshot or your own photo, AI will read the style", uploadBtn:"Choose photo",
+aiSees:"AI sees:", aiDemo:"Demo: recognition is simulated", toBuilder:"Customize in the builder", ownDesign:"Build your own design", orChat:"or just describe it to AI", close:"Close",
+pins:["Oversized T-shirt","Hoodie","Adras dress","Denim jacket","Atlas shirt","Sweatshirt"],
+tags:[["oversized","cotton","chest print"],["hoodie","brushed fleece","embroidery"],["dress","adras","fitted"],["jacket","denim","patches"],["shirt","atlas silk","loose fit"],["sweatshirt","french terry","lettering"]], ownTags:["loose silhouette","dark colour","chest print"],
+builder:"Builder", builderSub:"Demo: shows the idea", bFabric:"Fabric", fabrics:["Cotton","Jersey","Linen","Atlas / adras"], bColor:"Colour · 14 shades", bPrint:"Print on fabric", prints:["No print","Your image","Pattern"], bText:"Lettering", textPh:"Your text", bPatch:"Patch from another material", patches:["None","Leather","Denim","Corduroy"], toChat:"Next: brief with AI",
+stepOf:"Step {n} / 9", hello:"Hi! I'll turn your idea into an estimate and a plan. Answer with buttons or in your own words.", fromBuilder:"Your design is taken into account — I suggested the fabric and colour.",
+stepNames:["Item","Quantity","Fabric","Fabric width","Colour","Size and fit","Logo","Budget","Deadline"],
+q:["What are we making?","How many pieces?","Which fabric?","What's the fabric width? Not sure? Pick the most common.","Which colour?","Sizes and fit?","Need a logo?","Budget for the whole batch?","When do you need it?"],
+opts:[["T-shirt","Polo","Shirt","Hoodie"],["20","50","100","300"],["Cotton jersey","Cotton poplin","Linen","Atlas silk"],["150 cm","160 cm","180 cm","Not sure"],["Black","White","Pink","Sky blue"],["Mixed S–XL","L oversized","Regular"],["Print","Embroidery","No logo"],["up to 3M","3–5M","5M+"],["2 weeks","3 weeks","1 month"]],
+rec:"suggested", msgPh:"Type or speak…", mic:"Voice input", demoReply:"This is a demo: pick an option with a button above.",
+sumTitle:"Check the brief", sumAsk:"Is everything right?", yes:"Yes, calculate", redo:"Change",
+calcTitle:"Estimate", briefOk:"Brief confirmed", consumption:"Fabric needed", saving:"Saved", cost:"Cost per piece", recPrice:"Suggested price",
+nesting:"Cutting layout", fabW:"fabric width", saved:"saved", parts:["Front","Back","Sleeve","Neckband"], compare:"Layout comparison", simple:"Standard", optimal:"Optimised",
+viz:"How it will look", vizHint:"Tap a colour to repaint the item", codeNote:"Code does the math with formulas, AI only explains.", toProc:"Production: 10 stages", approx:"Prices are estimates · confirmed with the workshop", calcing:"Calculating fabric and price…",
+procTitle:"Production", term:"Lead time", total:"Total", perPc:"Per piece", warn:"Too tight: you asked for {a} days, it needs at least {b}. We'll offer a rush option or a new date.", fits:"Fits your deadline: {a} days.",
+stages:["Design","Patterns","Fabric purchase","Sample","Cutting","Logo","Sewing","Quality control","Packing","Delivery"],
+roleShort:["Art director","Pattern maker","Manager","Workshop","Workshop","Workshop","Workshop","Manager","Workshop","Manager"], demoCalc:"Stage days and amounts are a demo estimate", toTeam:"Build the team",
+teamTitle:"Project team", tabCand:"Candidates", tabMs:"Milestones", invite:"Invite", invited:"Waiting for reply…", counterIn:"Counter-offer", accept:"Accept", decline:"Decline", inTeam:"In the team", declined:"Declined",
+asPro:"See as the specialist", briefFor:"Brief only for the «{r}» role", counterSend:"Send counter-offer", price:"Price, UZS", daysL:"Time, days", moreRoles:"+ 3 more roles: stylist, seller, retail",
+proBrief:["Style and logo: {logo} · colour: {color} · references from Inspiration","Silhouette: {size} · fabric: {fabric}, width {w} · layout attached","Batch: {qty} pcs · fabric: {fabric} · logo: {logo} · deadline: {term}","Budget: {budget} · deadline: {term} · 10 stages, quality control"],
+candRole:["Art director","Pattern maker","Workshop","Manager"], city:"Tashkent",
+ms:["Design","Patterns","Sample","Batch"], msDone:"Accepted", msReview:"Submitted for review", msWait:"Waiting", msRet:"Sent back", approve:"Accept milestone", ret:"Send back", launch:"Put on sale",
+celebMs:"Milestone accepted!", celebMsSub:"{x} UZS released to the specialist (demo, no real money)", celebMk:"Collection is in the market!", celebMkSub:"Pre-order is open: sewing starts once the batch fills", great:"Great",
+mkTitle:"Market", search:"Search the market", popular:"Popular", popTags:["oversized","atlas","hoodie","school uniform"], filters:["Size","Colour","City","Material","Rating 4.5+"], tabRetail:"Retail", tabWhole:"Wholesale · RFQ",
+prods:["Oversized T-shirt","Adras dress","Basic hoodie","Atlas shirt"], preBadge:"Pre-order", nothing:"Nothing found", nothingS:"Try another word or remove the filter",
+rfqTitle:"Request for quotes", rfqHint:"Describe what you need — sellers will send offers", rfqItem:"Item", rfqItemV:"Embroidered hoodie", rfqQty:"Quantity", rfqBudget:"Budget per piece, UZS", rfqTerm:"Deadline, days", send:"Send request",
+emptyT:"No offers yet", emptyS:"Send a request — sellers usually reply within a day", offersT:"Offers", pick:"Choose", picked:"Chosen", offDays:"{d} days",
+poolT:"Pool order", poolS:"3 shops fill one workshop batch together: {n} / 300 pcs", poolJoin:"Join (+60)", poolJoined:"You're in the pool",
+preTag:"Pre-order", prodTitle:"{item} · {color}", prodSub:"{fabric} · made in Tashkent", batch:"Batch filling up", batchNote:"Sewing starts once {q} orders are in. If it doesn't fill, you get your money back.", sizeLbl:"Size", orderBtn:"Place pre-order", inBatch:"You're in the batch, size {s}", notify:"We'll let you know when sewing starts.", toMarket:"To the market",
+profTitle:"Profile", roleNow:"Current role", switchRole:"Switch role", myProj:"My projects", myOrders:"Orders", sellerPanel:"Seller dashboard", logout:"Log out", restart:"Restart the demo",
+back:"← Back"
+}};
+
+// v4: specialist side, earnings, cases, works feed
+Object.assign(D.ru, {
+tag:"Платформа, которая приносит заказы специалистам моды: от идеи клиента до готовой партии",
+navJobs:"Заказы", navFeed:"Лента", navEarn:"Заработок",
+jobsHi:"Заказы для вас", jobsSub:"AI подобрал под ваш профиль · {r}", stFree:"Свободен", stFreeV:"с сегодня", stRating:"Рейтинг", stDone:"Этапов принято",
+jobs:[["50 оверсайз-футболок для IT-компании","Компания · Ташкент"],["Капсула платьев из адраса, 30 шт.","Бренд · Маргилан"],["Школьная форма: пул 3 магазинов, 300 шт.","Пул-заказ · Наманган"]],
+yourPart:"Ваша часть", deadline:"Срок", match:"совпадение", why:"Почему вам",
+rsnSkill:["есть кейсы с принтом","строили лекала футболок","работали с капсулами","вели партии от 50 шт.","джерси, партии от 50 шт.","продаёте базовый трикотаж"], rsnFree:"свободны в эти даты", rsnRating:"рейтинг 4.8+",
+take:"Взять заказ", taken:"Вы в команде — этап появился в «Заработке»", seeBrief:"Бриф для вас", noBid:"Без откликов вслепую и платных «connects»: заказ с готовым брифом приходит сам",
+capacity:"Свободные дни цеха", capHint:"Отметьте занятые дни — клиенты и пул-заказы видят свободные даты",
+earnTitle:"Заработок", earnPaid:"Выплачено", earnEscrow:"В эскроу", earnFee:"Для специалиста комиссия 0%: платформа берёт процент с клиента после приёмки этапа.",
+stActive:"В работе", stReview:"На проверке у клиента", stPaid:"Выплачено в день приёмки", submit:"Сдать этап",
+earnItems:["Лекала · 50 футболок","Образец · платья из адраса","Тех. пакет · худи"],
+celebPay:"Этап принят — деньги у вас", celebPaySub:"{x} сум выплачены сразу после приёмки (демо)",
+feedTitle:"Лента работ", feedSub:"Работы местных авторов — каждую можно заказать", publish:"Опубликовать работу", you:"Вы", sewThis:"Сшить такое", hireAuthor:"Нанять автора", hired:"Запрос отправлен автору", save2:"Сохранить", saved3:"Сохранено",
+cases:"Кейсы", caseVerified:"Подтверждено заказом", caseItems:[["Лекала оверсайз-футболки, 6 размеров","«Всё село с первого образца»"],["Тех. пакет худи для бренда","«Цех не задал ни одного вопроса»"]],
+proBrief2:["Аудитория: {item} · образ и съёмка каталога · референсы из ленты","Канал: маркет и предзаказ · цена ~78 100 сум · выкладка и описание"]
+});
+Object.assign(D.uz, {
+tag:"Moda mutaxassislariga buyurtma olib keladigan platforma: mijoz g'oyasidan tayyor partiyagacha",
+navJobs:"Buyurtmalar", navFeed:"Lenta", navEarn:"Daromad",
+jobsHi:"Siz uchun buyurtmalar", jobsSub:"AI profilingizga mos tanladi · {r}", stFree:"Bo'sh", stFreeV:"bugundan", stRating:"Reyting", stDone:"Qabul qilingan bosqich",
+jobs:[["IT-kompaniya uchun 50 ta oversize futbolka","Kompaniya · Toshkent"],["Adras ko'ylaklar kapsulasi, 30 dona","Brend · Marg'ilon"],["Maktab formasi: 3 do'kon pooli, 300 dona","Pool buyurtma · Namangan"]],
+yourPart:"Sizning ulushingiz", deadline:"Muddat", match:"moslik", why:"Nega siz",
+rsnSkill:["printli keyslar bor","futbolka lekalolarini qurgansiz","kapsulalar bilan ishlagansiz","50+ donali partiyalarni boshqargansiz","jersey, 50 donadan partiya","bazaviy trikotaj sotasiz"], rsnFree:"shu kunlarda bo'shsiz", rsnRating:"reyting 4.8+",
+take:"Buyurtmani olish", taken:"Siz jamoadasiz — bosqich «Daromad»da paydo bo'ldi", seeBrief:"Siz uchun brif", noBid:"Ko'r-ko'rona takliflar va pullik «connects» yo'q: tayyor brifli buyurtma o'zi keladi",
+capacity:"Sexning bo'sh kunlari", capHint:"Band kunlarni belgilang — mijozlar va pool buyurtmalar bo'sh sanalarni ko'radi",
+earnTitle:"Daromad", earnPaid:"To'langan", earnEscrow:"Eskrouda", earnFee:"Mutaxassis uchun komissiya 0%: platforma foizni bosqich qabul qilingach mijozdan oladi.",
+stActive:"Ishda", stReview:"Mijoz tekshiruvida", stPaid:"Qabul kuni to'landi", submit:"Bosqichni topshirish",
+earnItems:["Lekalo · 50 futbolka","Namuna · adras ko'ylaklar","Tech pack · xudi"],
+celebPay:"Bosqich qabul qilindi — pul sizda", celebPaySub:"{x} so'm qabul qilingan zahoti to'landi (demo)",
+feedTitle:"Ishlar lentasi", feedSub:"Mahalliy mualliflar ishlari — har birini buyurtma qilish mumkin", publish:"Ishni joylash", you:"Siz", sewThis:"Shunday tikish", hireAuthor:"Muallifni yollash", hired:"So'rov muallifga yuborildi", save2:"Saqlash", saved3:"Saqlandi",
+cases:"Keyslar", caseVerified:"Buyurtma bilan tasdiqlangan", caseItems:[["Oversize futbolka lekalosi, 6 o'lcham","«Birinchi namunadanoq mos tushdi»"],["Brend uchun xudi tech pack","«Sex birorta ham savol bermadi»"]],
+proBrief2:["Auditoriya: {item} · obraz va katalog suratga olish · lentadan referenslar","Kanal: market va oldindan buyurtma · narx ~78 100 so'm · joylash va tavsif"]
+});
+Object.assign(D.en, {
+tag:"A platform that brings orders to fashion specialists: from a client's idea to a finished batch",
+navJobs:"Orders", navFeed:"Feed", navEarn:"Earnings",
+jobsHi:"Orders for you", jobsSub:"Matched by AI to your profile · {r}", stFree:"Free", stFreeV:"from today", stRating:"Rating", stDone:"Milestones accepted",
+jobs:[["50 oversized T-shirts for an IT company","Company · Tashkent"],["Adras dress capsule, 30 pcs","Brand · Margilan"],["School uniform: pool of 3 shops, 300 pcs","Pool order · Namangan"]],
+yourPart:"Your part", deadline:"Deadline", match:"match", why:"Why you",
+rsnSkill:["cases with prints","built T-shirt patterns","worked on capsules","ran batches of 50+","jersey, batches from 50","you sell basic knitwear"], rsnFree:"free on these dates", rsnRating:"rating 4.8+",
+take:"Take the order", taken:"You're in the team — the milestone is in Earnings", seeBrief:"Your brief", noBid:"No blind bidding and no paid connects: an order with a ready brief comes to you",
+capacity:"Workshop free days", capHint:"Mark busy days — clients and pool orders see your free dates",
+earnTitle:"Earnings", earnPaid:"Paid out", earnEscrow:"In escrow", earnFee:"0% fee for specialists: the platform takes its cut from the client after a milestone is accepted.",
+stActive:"In progress", stReview:"Client is reviewing", stPaid:"Paid on the day of acceptance", submit:"Submit milestone",
+earnItems:["Patterns · 50 T-shirts","Sample · adras dresses","Tech pack · hoodie"],
+celebPay:"Milestone accepted — you've been paid", celebPaySub:"{x} UZS paid right after acceptance (demo)",
+feedTitle:"Works feed", feedSub:"Work by local makers — each one can be ordered", publish:"Publish a work", you:"You", sewThis:"Make this", hireAuthor:"Hire the author", hired:"Request sent to the author", save2:"Save", saved3:"Saved",
+cases:"Cases", caseVerified:"Verified by an order", caseItems:[["Oversized T-shirt patterns, 6 sizes","“It fit from the very first sample”"],["Hoodie tech pack for a brand","“The workshop didn't ask a single question”"]],
+proBrief2:["Audience: {item} · styling and catalogue shoot · references from the feed","Channel: market and pre-order · price ~78,100 UZS · listing and description"]
+});
+
+// v5: catalogue of companies and specialists, direct messages, teams
+Object.assign(D.ru, {
+navCat:"Каталог", catTitle:"Каталог", catSub:"Предприятия и специалисты моды Узбекистана", tFirms:"Предприятия", tPros:"Специалисты", tMsgs:"Сообщения",
+pricing:"Размещение в каталоге бесплатно. Pro для предприятий — место в топе, баннер «реклама возможностей» и аналитика — платно.",
+adLabel:"Реклама", promoted:"Pro · продвигается", demoData:"Названия и цифры — демо-данные",
+cities:["Ташкент","Андижан","Маргилан","Наманган","Ташкент"],
+firmTypes:["Швейный цех","Фабрика полного цикла","Атлас и адрас","Униформа","Печать и вышивка"],
+firmSpec:["Трикотаж: футболки, худи, свитшоты","Ткань и пошив под одной крышей","Национальные ткани ручной работы","Школьная и рабочая форма","DTF-печать, вышивка, шевроны"],
+firmEquipV:["24 машины, 6 оверлоков, DTF-принтер","Вязальные машины, красильня, 120 швейных машин","Ручные станки, 8 швейных машин","40 машин, автоматический раскрой","2 DTF-принтера, 6-головая вышивальная машина"],
+firmStockV:["Джерси 180 г/м² — 600 м","Кулирка — 2 т, рибана — 300 кг","Адрас — 450 м, атлас — 300 м","Габардин — 900 м","Готовые нашивки — 2 000 шт."],
+firmFree:"Свободно мощностей · эта неделя", firmStock:"В наличии сейчас", firmMoq:"Мин. партия", firmStaff:"Сотрудников", firmEquip:"Оборудование",
+ad:"Silk Road Wear: в декабре свободно 60% мощностей — скидка 10% на партии от 50 шт.",
+more:"Подробнее", reqQuote:"Запросить расчёт", reqSent:"Запрос отправлен — обычно отвечают в течение дня", write:"Написать",
+allRoles:"Все", works:"Образцы работ",
+achiev:["Сдаёт в срок 98%","12 подтверждённых кейсов","Топ месяца","Работает с адрасом","Языки: uz, ru, en"],
+toTeam:"В команду", inTeam2:"В команде", myTeam:"Моя команда", teamEmpty:"Пока пусто — добавляйте специалистов кнопкой «В команду» или из переписки", teamReady:"Команда может брать заказы «под ключ»", teamJobs:"Командные заказы",
+msgsEmpty:"Сообщений пока нет", msgsEmptyS:"Напишите специалисту или предприятию из каталога", dmPh:"Сообщение…", send2:"Отправить",
+quick:["Здравствуйте! Есть заказ на 50 футболок — свободны?","Пришлю бриф, посмотрите?","Давайте соберём команду под заказ"],
+autoReply:["Здравствуйте! Да, свободны с 15-го. Пришлите бриф.","Бриф изучили — свою часть сделаем за 3 дня.","Договорились, добавляйте в команду."]
+});
+Object.assign(D.uz, {
+navCat:"Katalog", catTitle:"Katalog", catSub:"O'zbekiston moda korxonalari va mutaxassislari", tFirms:"Korxonalar", tPros:"Mutaxassislar", tMsgs:"Xabarlar",
+pricing:"Katalogga joylash bepul. Korxonalar uchun Pro — topda o'rin, «imkoniyatlar reklamasi» banneri va analitika — pullik.",
+adLabel:"Reklama", promoted:"Pro · targ'ib qilinmoqda", demoData:"Nomlar va raqamlar — demo ma'lumot",
+cities:["Toshkent","Andijon","Marg'ilon","Namangan","Toshkent"],
+firmTypes:["Tikuv sexi","To'liq siklli fabrika","Atlas va adras","Forma","Bosma va kashta"],
+firmSpec:["Trikotaj: futbolka, xudi, svitshot","Mato va tikuv bir joyda","Qo'lda to'qilgan milliy matolar","Maktab va ish formasi","DTF bosma, kashta, shevronlar"],
+firmEquipV:["24 mashina, 6 overlok, DTF-printer","To'quv mashinalari, bo'yoqxona, 120 tikuv mashinasi","Qo'l dastgohlari, 8 tikuv mashinasi","40 mashina, avtomatik kroy","2 DTF-printer, 6 boshli kashta mashinasi"],
+firmStockV:["Jersey 180 g/m² — 600 m","Kulirka — 2 t, ribana — 300 kg","Adras — 450 m, atlas — 300 m","Gabardin — 900 m","Tayyor nashivkalar — 2 000 dona"],
+firmFree:"Bo'sh quvvat · shu hafta", firmStock:"Hozir mavjud", firmMoq:"Min. partiya", firmStaff:"Xodimlar", firmEquip:"Uskunalar",
+ad:"Silk Road Wear: dekabrda quvvatning 60%i bo'sh — 50 donadan partiyaga 10% chegirma.",
+more:"Batafsil", reqQuote:"Hisob so'rash", reqSent:"So'rov yuborildi — odatda bir kun ichida javob berishadi", write:"Yozish",
+allRoles:"Hammasi", works:"Ish namunalari",
+achiev:["Muddatida topshiradi 98%","12 ta tasdiqlangan keys","Oy topi","Adras bilan ishlaydi","Tillar: uz, ru, en"],
+toTeam:"Jamoaga", inTeam2:"Jamoada", myTeam:"Mening jamoam", teamEmpty:"Hozircha bo'sh — mutaxassislarni «Jamoaga» tugmasi yoki yozishmadan qo'shing", teamReady:"Jamoa «kalit topshirish» buyurtmalarini olishi mumkin", teamJobs:"Jamoaviy buyurtmalar",
+msgsEmpty:"Hozircha xabar yo'q", msgsEmptyS:"Katalogdagi mutaxassis yoki korxonaga yozing", dmPh:"Xabar…", send2:"Yuborish",
+quick:["Assalomu alaykum! 50 ta futbolkaga buyurtma bor — bo'shmisiz?","Brifni yuboraman, ko'rib chiqasizmi?","Buyurtma uchun jamoa yig'aylik"],
+autoReply:["Assalomu alaykum! Ha, 15-dan bo'shman. Brifni yuboring.","Brifni ko'rdim — o'z qismimni 3 kunda qilaman.","Roziman, jamoaga qo'shing."]
+});
+Object.assign(D.en, {
+navCat:"Catalog", catTitle:"Catalog", catSub:"Uzbekistan's fashion companies and specialists", tFirms:"Companies", tPros:"Specialists", tMsgs:"Messages",
+pricing:"Listing is free. Pro for companies — a top spot, a “capabilities ad” banner and analytics — is paid.",
+adLabel:"Ad", promoted:"Pro · promoted", demoData:"Names and figures are demo data",
+cities:["Tashkent","Andijan","Margilan","Namangan","Tashkent"],
+firmTypes:["Sewing workshop","Full-cycle factory","Atlas and adras","Uniforms","Printing and embroidery"],
+firmSpec:["Knitwear: T-shirts, hoodies, sweatshirts","Fabric and sewing under one roof","Hand-woven national fabrics","School and work uniforms","DTF printing, embroidery, patches"],
+firmEquipV:["24 machines, 6 overlockers, DTF printer","Knitting machines, dye house, 120 sewing machines","Hand looms, 8 sewing machines","40 machines, automated cutting","2 DTF printers, 6-head embroidery machine"],
+firmStockV:["Jersey 180 g/m² — 600 m","Single jersey — 2 t, rib — 300 kg","Adras — 450 m, atlas — 300 m","Gabardine — 900 m","Ready patches — 2,000 pcs"],
+firmFree:"Free capacity · this week", firmStock:"In stock now", firmMoq:"Min. batch", firmStaff:"Staff", firmEquip:"Equipment",
+ad:"Silk Road Wear: 60% of capacity free in December — 10% off batches of 50+.",
+more:"Details", reqQuote:"Request a quote", reqSent:"Request sent — they usually reply within a day", write:"Message",
+allRoles:"All", works:"Work samples",
+achiev:["On time 98%","12 verified cases","Top of the month","Works with adras","Languages: uz, ru, en"],
+toTeam:"Add to team", inTeam2:"In the team", myTeam:"My team", teamEmpty:"Empty for now — add specialists with “Add to team” or from a chat", teamReady:"The team can take end-to-end orders", teamJobs:"Team orders",
+msgsEmpty:"No messages yet", msgsEmptyS:"Message a specialist or a company from the catalog", dmPh:"Message…", send2:"Send",
+quick:["Hi! I have an order for 50 T-shirts — are you free?","I'll send the brief, can you take a look?","Let's put a team together for this order"],
+autoReply:["Hi! Yes, I'm free from the 15th. Send the brief.","Looked at the brief — I can do my part in 3 days.","Agreed, add me to the team."]
+});
+
+{
+const S = {lang:'ru', scr:'login', lstep:'start', role:0, itab:'base', pin:-1, own:null, sheet:false,
+  fabric:0, color:0, print:0, printImg:null, text:'', patch:0, fromB:false,
+  step:0, ans:[], extra:[], calcLoading:false, viz:null,
+  tteam:'cand', cand:[0,0,0,0], cnt:[null,null,null,null], pro:-1, ms:['review','wait','wait','wait'], cel:null,
+  mk:'retail', q:'', filt:-1, rfq:false, offer:-1, pool:false, ordered:false, size:'L',
+  aiState:null, aiTags:[], aiSum:'', typing:false, urlSaved:false};
+let AI_URL = '';
+try { AI_URL = new URLSearchParams(location.search).get('ai') || localStorage.getItem('neoAI') || ''; } catch (e) {}
+const view = document.getElementById('view'), nav = document.getElementById('nav'), layer = document.getElementById('layer');
+const t = k => D[S.lang][k];
+const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const dec = n => (Math.round(n * 10) / 10).toFixed(1).replace('.', S.lang === 'en' ? '.' : ',');
+const COLORS = ['#2B2529','#f4f1ee','#ff85a1','#8fb3d9','#7d8b5a','#d8c3a5','#e0004a','#1f3a5f','#6b4e9b','#f2c14e','#3d8b7d','#b5651d','#9aa5b1','#ffd1dc'];
+const LIGHT = [1,2,3,5,9,12,13];
+const TS = 'M70 30L40 42 8 82l30 22 14-16v112h116V88l14 16 30-22-32-40-30-12c-8 16-22 24-40 24S78 46 70 30z';
+const PATCH = ['none','#7a4a2b','#3b5b85','#b07a4f'];
+const DEF = [0,1,0,1,0,1,0,1,1];
+const A = i => S.ans[i] ?? DEF[i];
+const opt = i => t('opts')[i][A(i)];
+
+// ---- derived numbers (code does the math) ----
+function calc() {
+  const qty = [20,50,100,300][A(1)], w = [150,160,180,160][A(3)];
+  const m = qty * 0.78, kg = m * 11.2 / 39, simpleM = m / 0.882, savedKg = kg / 0.882 - kg;
+  const extra = qty >= 300 ? 4 : qty >= 100 ? 2 : 0, days = 17 + extra, term = [14,21,30][A(8)];
+  const base = [[0,2,300],[2,2,250],[2,3,1150],[5,2,120],[7,1,150],[8,1,400],[9,4,1100],[13,1,100],[14,1,150],[15,2,150]];
+  const st = base.map(([s, d, k], i) => {
+    const start = i > 6 ? s + extra : s, dur = i === 6 ? d + extra : d;
+    return {start, dur, sum: k * 1000 * qty / 50};
+  });
+  return {qty, w, m, kg, simpleM, savedKg, days, term, total: qty * 77400, st};
+}
+const brief = () => ({item: opt(0), qty: [20,50,100,300][A(1)], fabric: opt(2), w: opt(3), color: opt(4), size: opt(5), logo: opt(6), budget: opt(7), term: opt(8)});
+
+// ---- real AI through the n8n webhook ----
+async function ai(body) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 30000);
+  try {
+    const r = await fetch(AI_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...body, lang: S.lang}), signal: c.signal});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'AI error');
+    return j;
+  } finally { clearTimeout(tm); }
+}
+const shrink = url => new Promise(res => {
+  const im = new Image();
+  im.onload = () => { const k = Math.min(1, 1024 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .85)); };
+  im.onerror = () => res(url); im.src = url;
+});
+const FIELDS = ['item','qty','fabric','width','color','size','logo','budget','term'], MAXI = [3,3,3,2,3,2,2,2,2];
+function applyBrief(r) {
+  let n = 0;
+  FIELDS.forEach((k, i) => {
+    let v = r[k];
+    if (v === null || v === undefined || v === '') return;
+    if (k === 'qty') { const q = +v; if (!q) return; v = [20,50,100,300].reduce((b, x, j, arr) => Math.abs(x - q) < Math.abs(arr[b] - q) ? j : b, 0); }
+    v = +v; if (!Number.isInteger(v) || v < 0 || v > MAXI[i]) return;
+    S.ans[i] = v; n++;
+  });
+  if (Number.isInteger(r.color) && r.color >= 0 && r.color < 4) S.color = r.color;
+  if (r.fabric === 3) S.fabric = 3; else if (Number.isInteger(r.fabric)) S.fabric = [0,0,2][r.fabric] ?? 0;
+  return n;
+}
+const nextMissing = () => { for (let i = 0; i < 9; i++) if (S.ans[i] === undefined) return i; return 9; };
+const filled = () => S.ans.filter(x => x !== undefined).length;
+async function analyzePhoto() {
+  S.sheet = true;
+  if (!AI_URL) { S.aiState = 'demo'; render(); return; }
+  S.aiState = 'loading'; render();
+  try { const r = await ai({mode: 'photo', image: await shrink(S.own)}); S.aiTags = Array.isArray(r.tags) ? r.tags.slice(0, 6) : []; S.aiSum = r.summary || ''; applyBrief(r); S.aiState = 'real'; }
+  catch (e) { S.aiState = 'fail'; }
+  render();
+}
+async function sendText(text) {
+  S.extra.push({me: text});
+  if (!AI_URL) { S.extra.push({ai: t('demoReply')}); render(false); return; }
+  S.typing = true; render(false);
+  try { const r = await ai({mode: 'text', text}); applyBrief(r); S.step = nextMissing(); S.extra.push({ai: (r.reply ? r.reply + ' ' : '') + f(t('aiFilled'), {n: filled()})}); }
+  catch (e) { S.extra.push({ai: t('aiFail'), retry: text}); }
+  S.typing = false; render(false);
+}
+
+// ---- small pieces ----
+const shirt = (fill, size, inner = '') => `<svg width="${size}" height="${size}" viewBox="0 0 220 220" aria-hidden="true"><path d="${TS}" fill="${fill}"/>${inner}</svg>`;
+const chips = (arr, sel, act, cls = 'chip') => arr.map((x, i) => `<button class="${cls}${i === sel ? ' sel' : ''}" data-a="${act}" data-v="${i}">${esc(x)}</button>`).join('');
+const back = to => `<button class="back" data-a="go" data-v="${to}">${t('back')}</button>`;
+const head = (sub, title) => `<div><div class="sub">${esc(sub)}</div><h1>${esc(title)}</h1></div>`;
+const swatches = (sel, act) => COLORS.map((c, i) => `<button class="sw${i === sel ? ' sel' : ''}" style="background:${c}" data-a="${act}" data-v="${i}" aria-label="${c}"></button>`).join('');
+
+// ---- screens ----
+const SCR = {};
+SCR.login = () => {
+  if (S.lstep === 'role') return `<div class="pad">${head(t('roleSub'), t('roleTitle'))}
+    <div class="roles">${t('roles').map((r, i) => `<button class="rolec${i === S.role ? ' sel' : ''}" data-a="role" data-v="${i}"><b>${esc(r)}</b><span>${esc(t('roleDesc')[i])}</span></button>`).join('')}</div>
+    <button class="btn" data-a="enter">${t('cont')}</button></div>`;
+  const code = S.lstep === 'code' || S.lstep === 'ok' ? `<div class="card codebox"><b>${t('codeTitle')}</b><div class="code">482 913</div><span class="note">${t('codeHint')}</span>
+    <span class="status ${S.lstep === 'ok' ? 'ok' : ''}">${S.lstep === 'ok' ? '✓ ' + t('confirmed') : t('waiting')}</span></div>` : '';
+  return `<div class="pad center"><div class="logo">NEO<br>FASHION</div><p class="tagline">${t('tag')}</p>${code}
+    <button class="btn tgbtn" data-a="tg"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 13.5l9.6-6c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z"/></svg>${t('tg')}</button>
+    <button class="ghost" data-a="demo">${t('demoLogin')}</button></div>`;
+};
+SCR.ideas = () => {
+  const pins = [['#fae0e4',140,shirt('#2B2529',90)],['#efe9ea',170,`<svg width="90" height="90" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="40" r="34" fill="#8a8287"/><path d="${TS}" fill="#8a8287"/></svg>`],
+    ['#fff1e0',190,'<svg width="90" height="110" viewBox="0 0 220 260" aria-hidden="true"><path d="M80 20h60l8 40-14 30 46 150H40L86 90 72 60z" fill="url(#adrasP)"/></svg>'],
+    ['#e3ebf5',150,shirt('#3b5b85',90)],['#f6e7f0',160,shirt('url(#adrasP)',90)],['#fde6ec',140,shirt('#ff85a1',90)]];
+  const body = S.itab === 'base'
+    ? `<div class="pins">${pins.map(([bg, h, svg], i) => `<button class="pin${i === S.pin ? ' sel' : ''}" data-a="pin" data-v="${i}" style="background:${bg};min-height:${h}px">${svg}<span>${esc(t('pins')[i])}</span></button>`).join('')}</div>`
+    : `<div class="drop">${S.own ? `<img src="${S.own}" alt="">` : ''}<span class="note">${t('uploadHint')}</span><label class="btn small"><input type="file" accept="image/*" id="ownFile" class="sr">${t('uploadBtn')}</label></div>`;
+  return `<div class="pad">${head(t('ideasSub'), t('ideas'))}
+    <div class="tabs"><button class="${S.itab === 'base' ? 'on' : ''}" data-a="itab" data-v="base">${t('tabBase')}</button><button class="${S.itab === 'own' ? 'on' : ''}" data-a="itab" data-v="own">${t('tabOwn')}</button></div>
+    ${body}<button class="ghost" data-a="go" data-v="build">${t('ownDesign')}</button><button class="linkish" data-a="go" data-v="chat">${t('orChat')}</button></div>`;
+};
+SCR.build = () => {
+  const fill = S.fabric === 3 ? 'url(#adrasP)' : COLORS[S.color];
+  const tc = S.fabric !== 3 && LIGHT.includes(S.color) ? '#2B2529' : '#ffffff';
+  const inner = (S.print === 1 && S.printImg ? `<defs><clipPath id="pc"><rect x="80" y="66" width="60" height="60" rx="6"/></clipPath></defs><image href="${S.printImg}" x="80" y="66" width="60" height="60" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>` : '')
+    + (S.print === 2 ? '<circle cx="110" cy="96" r="22" fill="none" stroke="#ff85a1" stroke-width="4"/><circle cx="110" cy="96" r="10" fill="#ffd24d"/><circle cx="110" cy="66" r="6" fill="#ff85a1"/><circle cx="110" cy="126" r="6" fill="#ff85a1"/><circle cx="80" cy="96" r="6" fill="#ff85a1"/><circle cx="140" cy="96" r="6" fill="#ff85a1"/>' : '')
+    + `<text id="bText" x="110" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="${tc}">${esc(S.text)}</text>`
+    + (S.patch ? `<rect x="134" y="58" width="24" height="28" rx="4" fill="${PATCH[S.patch]}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/>` : '');
+  return `<div class="pad">${back('ideas')}${head(t('builderSub'), t('builder'))}
+    <div class="preview">${shirt(fill, 190, inner)}</div>
+    <div class="opt"><b>${t('bFabric')}</b><div class="chips">${chips(t('fabrics'), S.fabric, 'fab', 'chip sm')}</div></div>
+    <div class="opt"><b>${t('bColor')}</b><div class="chips">${swatches(S.color, 'col')}</div></div>
+    <div class="opt"><b>${t('bPrint')}</b><div class="chips"><button class="chip sm${S.print === 0 ? ' sel' : ''}" data-a="prt" data-v="0">${t('prints')[0]}</button><label class="chip sm${S.print === 1 ? ' sel' : ''}"><input type="file" accept="image/*" id="printFile" class="sr">${t('prints')[1]}</label><button class="chip sm${S.print === 2 ? ' sel' : ''}" data-a="prt" data-v="2">${t('prints')[2]}</button></div></div>
+    <div class="opt"><label for="bTextIn"><b>${t('bText')}</b></label><input id="bTextIn" class="txt" maxlength="16" placeholder="${t('textPh')}" value="${esc(S.text)}"></div>
+    <div class="opt"><b>${t('bPatch')}</b><div class="chips">${chips(t('patches'), S.patch, 'pat', 'chip sm')}</div></div>
+    <button class="btn" data-a="toChat">${t('toChat')}</button></div>`;
+};
+SCR.chat = () => {
+  const msgs = [`<div class="ai">${t('hello')}</div>`];
+  if (S.fromB) msgs.push(`<div class="ai">${t('fromBuilder')}</div>`);
+  for (let i = 0; i < 9; i++) if (S.ans[i] !== undefined && i !== S.step) msgs.push(`<div class="ai">${esc(t('q')[i])}</div>`, `<div class="me">${esc(opt(i))}</div>`);
+  S.extra.forEach(x => msgs.push(x.me ? `<div class="me">${esc(x.me)}</div>` : `<div class="ai">${esc(x.ai)}${x.retry ? `<br><button class="linkish left" data-a="retryText" data-v="${esc(x.retry)}">${t('retry')}</button>` : ''}</div>`));
+  if (S.typing) msgs.push(`<div class="ai typing">${t('typing')}</div>`);
+  if (S.step < 9) {
+    msgs.push(`<div class="ai">${esc(t('q')[S.step])}</div>`);
+    msgs.push(`<div class="chips">${t('opts')[S.step].map((o, i) => `<button class="chip${i === DEF[S.step] ? ' rec' : ''}" data-a="ans" data-v="${i}">${esc(o)}${i === DEF[S.step] ? ' · ' + t('rec') : ''}</button>`).join('')}</div>`);
+  } else {
+    const b = brief();
+    msgs.push(`<div class="card summary"><b>${t('sumTitle')}</b>${t('stepNames').map((n, i) => `<div class="kv"><span>${esc(n)}</span><b>${esc(opt(i))}</b></div>`).join('')}
+      <span class="note">${t('sumAsk')}</span><div class="row2"><button class="ghost" data-a="redo">${t('redo')}</button><button class="btn" data-a="yes">${t('yes')}</button></div></div>`);
+  }
+  const n = Math.min(S.step + 1, 9);
+  return `<div class="chatwrap"><div class="top"><div class="row"><h1 class="h22">${t('navStudio')} <span class="aibadge ${AI_URL ? 'on' : ''}">${AI_URL ? t('aiOn') : t('aiOff')}</span></h1><span class="sub">${f(t('stepOf'), {n})} · ${esc(t('stepNames')[n - 1])}</span></div>
+    <div class="bar"><div style="width:${S.step >= 9 ? 100 : n / 9 * 100}%"></div></div></div>
+    <div class="chat" id="chat">${msgs.join('')}</div>
+    <div class="input"><label for="msg" class="sr">msg</label><input id="msg" placeholder="${t('msgPh')}"><button class="mic" data-a="mic" aria-label="${t('mic')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button></div></div>`;
+};
+SCR.calc = () => {
+  if (S.calcLoading) return `<div class="pad"><div class="sub">${t('calcing')}</div><div class="sk" style="height:34px;width:50%"></div><div class="sk" style="height:30px"></div>
+    <div class="grid2"><div class="sk h90"></div><div class="sk h90"></div><div class="sk h90"></div><div class="sk h90"></div></div><div class="sk" style="height:200px"></div></div>`;
+  const c = calc(), b = brief(), vz = S.viz ?? [0,1,2,3][A(4)];
+  return `<div class="pad">${back('chat')}${head(t('briefOk'), t('calcTitle'))}
+    <div class="chips tight">${[b.item, b.qty + ' ' + t('pcs'), b.fabric, b.w, b.color, b.logo].map((x, i) => `<span class="tag${i ? '' : ' dark'}">${esc(x)}</span>`).join('')}</div>
+    <div class="grid2">
+      <div class="card"><span class="lbl">${t('consumption')}</span><span class="big">${num(c.m)} ${t('m')}</span><span class="unit">${dec(c.kg)} ${t('kg')} · 180 g/m²</span></div>
+      <div class="card"><span class="lbl">${t('saving')}</span><span class="big acc">11,8%</span><span class="unit">${dec(c.savedKg)} ${t('kg')}</span></div>
+      <div class="card"><span class="lbl">${t('cost')}</span><span class="big s22">57 900</span><span class="unit">${t('sum')}</span></div>
+      <div class="card dark"><span class="lbl">${t('recPrice')}</span><span class="big s22">~78 100</span><span class="unit">${t('sum')}</span></div></div>
+    <div class="card g10"><div class="row"><h2>${t('nesting')}</h2><span class="unit">${t('fabW')} ${c.w} ${t('cm')}</span></div>
+      <svg viewBox="0 0 322 150" class="nest" role="img" aria-label="${t('nesting')}"><rect width="322" height="150" rx="8" fill="#2B2529"/><path d="M8 8h62l8 14v58H0v-58z" fill="#ff477e"/><path d="M84 8h62l8 14v58h-78V22z" fill="#ff477e"/><path d="M160 8h62l8 14v58h-78V22z" fill="#ff85a1"/><path d="M236 8h62l8 14v58h-78V22z" fill="#ff85a1"/><path d="M8 88h48l-6 26H14z" fill="#fbb1bd"/><path d="M62 88h48l-6 26H68z" fill="#fbb1bd"/><path d="M116 88h48l-6 26h-36z" fill="#fbb1bd"/><path d="M170 88h48l-6 26h-36z" fill="#fbb1bd"/><rect x="226" y="88" width="88" height="10" rx="3" fill="#fae0e4"/><rect x="226" y="104" width="88" height="10" rx="3" fill="#fae0e4"/><rect x="8" y="122" width="306" height="20" rx="4" fill="none" stroke="#9a8d93" stroke-dasharray="4 4"/><text x="161" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#f7cad0">${t('saved')}</text></svg>
+      <div class="legend">${t('parts').map((p, i) => `<span><i style="background:${['#ff477e','#ff85a1','#fbb1bd','#fae0e4'][i]}"></i>${esc(p)}</span>`).join('')}</div>
+      <b class="small">${t('compare')}</b>
+      <div class="cmp"><span>${t('simple')}</span><div><i style="width:100%;background:#c9b8be"></i></div><b>${dec(c.simpleM)} ${t('m')}</b></div>
+      <div class="cmp"><span>${t('optimal')}</span><div><i style="width:88.2%"></i></div><b>${num(c.m)} ${t('m')}</b></div>
+      <p class="note">${t('codeNote')}</p></div>
+    <div class="card g10"><h2>${t('viz')}</h2><div class="vizrow">${shirt(COLORS[vz], 110, A(6) < 2 ? `<text x="110" y="100" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="${LIGHT.includes(vz) ? '#2B2529' : '#ff85a1'}">LOGO</text>` : '')}<div class="chips sw-sm">${swatches(vz, 'viz')}</div></div><span class="note">${t('vizHint')}</span></div>
+    <button class="btn" data-a="go" data-v="proc">${t('toProc')}</button><span class="unit center">${t('approx')}</span></div>`;
+};
+SCR.proc = () => {
+  const c = calc(), late = c.term < c.days;
+  return `<div class="pad">${back('calc')}${head(brief().qty + ' · ' + brief().item, t('procTitle'))}
+    <div class="totals"><div><span>${t('term')}</span><b>${c.days} ${t('d')}</b></div><div><span>${t('total')}</span><b>${dec(c.total / 1e6)} ${t('mln')}</b></div><div><span>${t('perPc')}</span><b>~77 400</b></div></div>
+    <div class="alert ${late ? 'bad' : 'good'}">${late ? f(t('warn'), {a: c.term, b: c.days}) : f(t('fits'), {a: c.term})}</div>
+    <div class="steps">${t('stages').map((s, i) => { const st = c.st[i]; return `<div class="step"><div class="sline"><span class="dot ${i < 2 ? 'done' : i === 2 ? 'cur' : 'todo'}">${i + 1}</span><b>${esc(s)}</b><span class="mut">${esc(t('roleShort')[i])}</span></div>
+      <div class="sline2"><span class="mut">${st.dur} ${t('d')} · ${num(st.sum)} ${t('sum')}</span><div class="gantt"><i style="left:${st.start / c.days * 100}%;width:${st.dur / c.days * 100}%"></i></div></div></div>`; }).join('')}</div>
+    <span class="unit center">${t('demoCalc')}</span><button class="btn" data-a="go" data-v="team">${t('toTeam')}</button></div>`;
+};
+const CANDS = [['Dilnoza A.',4.9,300000,2],['Sardor K.',4.8,250000,2],['Nur Tikuv',4.7,1100000,4],['Jasur M.',4.9,200000,17]];
+SCR.team = () => {
+  const tabs = `<div class="tabs"><button class="${S.tteam === 'cand' ? 'on' : ''}" data-a="tteam" data-v="cand">${t('tabCand')}</button><button class="${S.tteam === 'ms' ? 'on' : ''}" data-a="tteam" data-v="ms">${t('tabMs')}</button></div>`;
+  let body;
+  if (S.tteam === 'cand') {
+    body = CANDS.map(([n, r, p, d], i) => {
+      const st = S.cand[i], cn = S.cnt[i];
+      const act = st === 0 ? `<button class="btn small" data-a="invite" data-v="${i}">${t('invite')}</button>`
+        : st === 1 ? `<span class="pill">${t('invited')}</span>`
+        : st === 2 ? `<div class="counter"><b>${t('counterIn')}: ${num(cn.p)} ${t('sum')} · ${cn.d} ${t('d')}</b><div class="row2"><button class="ghost sm" data-a="dec" data-v="${i}">${t('decline')}</button><button class="btn small" data-a="acc" data-v="${i}">${t('accept')}</button></div></div>`
+        : st === 3 ? `<span class="pill ok">✓ ${t('inTeam')}</span>` : `<span class="pill">${t('declined')}</span>`;
+      return `<div class="card cand"><div class="row"><div class="av">${n[0]}</div><div class="grow"><b>${n}</b><span class="mut">${esc(t('candRole')[i])} · ${t('city')} · ★ ${r}</span></div><span class="price">${num(p)}<br><small>${d} ${t('d')}</small></span></div>
+        ${act}<button class="linkish left" data-a="pro" data-v="${i}">${t('asPro')} →</button></div>`;
+    }).join('') + `<span class="unit center">${t('moreRoles')}</span>`;
+  } else {
+    const c = calc(), sums = [c.st[0].sum, c.st[1].sum, c.st[3].sum, c.st[6].sum];
+    body = `<div class="steps">${t('ms').map((m, i) => { const st = S.ms[i];
+      const lbl = {done: t('msDone'), review: t('msReview'), wait: t('msWait'), ret: t('msRet')}[st];
+      return `<div class="ms"><div class="sline"><span class="dot ${st === 'done' ? 'done' : st === 'review' ? 'cur' : 'todo'}">${st === 'done' ? '✓' : i + 1}</span><b>${esc(m)}</b><span class="mut">${num(sums[i])} ${t('sum')}</span></div>
+        <span class="mut">${lbl}</span>${st === 'review' ? `<div class="row2"><button class="ghost sm" data-a="ret" data-v="${i}">${t('ret')}</button><button class="btn small" data-a="appr" data-v="${i}">${t('approve')}</button></div>` : ''}</div>`; }).join('')}</div>
+      <button class="btn" data-a="launch">${t('launch')}</button>`;
+  }
+  return `<div class="pad">${back('proc')}${head(brief().qty + ' · ' + brief().item, t('teamTitle'))}${tabs}${body}</div>`;
+};
+const PRODS = [['#2B2529',78100,4.9,''],['url(#adrasP)',420000,4.8,'Marg\'ilon'],['#8a8287',189000,4.6,''],['url(#adrasP)',265000,4.7,'Namangan']];
+const mkList = () => {
+  const q = S.q.trim().toLowerCase();
+  const names = t('prods').slice(); if (S.step >= 9) names[0] = opt(0) + ' · ' + opt(4).toLowerCase();
+  const items = names.map((n, i) => ({n, i})).filter(x => (!q || x.n.toLowerCase().includes(q)) && (S.filt !== 4 || PRODS[x.i][2] >= 4.7));
+  if (!items.length) return `<div class="empty"><b>${t('nothing')}</b><span class="note">${t('nothingS')}</span></div>`;
+  return `<div class="grid2">${items.map(({n, i}) => `<button class="prod" data-a="${i === 0 ? 'go' : 'noop'}" data-v="pre"><div class="pimg">${shirt(i === 0 && S.step >= 9 ? COLORS[[0,1,2,3][A(4)]] : PRODS[i][0], 90)}${i === 0 ? `<span class="badge">${t('preBadge')}</span>` : ''}</div><b>${esc(n)}</b><span class="mut">★ ${PRODS[i][2]} · ${PRODS[i][3] || t('city')}</span><b>${num(PRODS[i][1])} ${t('sum')}</b></button>`).join('')}</div>`;
+};
+SCR.market = () => {
+  const tabs = `<div class="tabs"><button class="${S.mk === 'retail' ? 'on' : ''}" data-a="mk" data-v="retail">${t('tabRetail')}</button><button class="${S.mk === 'whole' ? 'on' : ''}" data-a="mk" data-v="whole">${t('tabWhole')}</button></div>`;
+  if (S.mk === 'retail') return `<div class="pad"><h1>${t('mkTitle')}</h1>${tabs}
+    <label for="mkq" class="sr">${t('search')}</label><input id="mkq" class="txt" placeholder="${t('search')}" value="${esc(S.q)}">
+    ${S.q ? '' : `<div class="mut small">${t('popular')}</div><div class="chips tight">${t('popTags').map(x => `<button class="chip sm" data-a="pop" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+    <div class="chips scrollx">${chips(t('filters'), S.filt, 'filt', 'chip sm')}</div><div id="mkList">${mkList()}</div></div>`;
+  const offers = [['Nur Tikuv',168000,14,4.8],['Andijon Textile',155000,21,4.6],['Silk Road Wear',172000,10,4.9]];
+  return `<div class="pad"><h1>${t('mkTitle')}</h1>${tabs}
+    <div class="card g10"><h2>${t('rfqTitle')}</h2><span class="note">${t('rfqHint')}</span>
+      <div class="form"><label>${t('rfqItem')}<input class="txt" value="${esc(t('rfqItemV'))}"></label><div class="row2"><label>${t('rfqQty')}<input class="txt" inputmode="numeric" value="200"></label><label>${t('rfqTerm')}<input class="txt" inputmode="numeric" value="21"></label></div><label>${t('rfqBudget')}<input class="txt" inputmode="numeric" value="170 000"></label></div>
+      ${S.rfq ? '' : `<button class="btn" data-a="rfq">${t('send')}</button>`}</div>
+    ${S.rfq ? `<h2>${t('offersT')} (3)</h2>${offers.map(([n, p, d, r], i) => `<div class="card offer${S.offer === i ? ' chosen' : ''}"><div class="row"><div><b>${n}</b><span class="mut"> · ★ ${r}</span></div><b>${num(p)} ${t('sum')}</b></div><div class="row"><span class="mut">${f(t('offDays'), {d})}</span>${S.offer === i ? `<span class="pill ok">✓ ${t('picked')}</span>` : `<button class="btn small" data-a="offer" data-v="${i}">${t('pick')}</button>`}</div></div>`).join('')}`
+      : `<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9b8be" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg><b>${t('emptyT')}</b><span class="note">${t('emptyS')}</span></div>`}
+    <div class="card g10"><h2>${t('poolT')}</h2><span class="note">${f(t('poolS'), {n: S.pool ? 240 : 180})}</span><div class="bar b8"><div style="width:${(S.pool ? 240 : 180) / 3}%"></div></div>
+      ${S.pool ? `<span class="pill ok">✓ ${t('poolJoined')}</span>` : `<button class="ghost" data-a="pool">${t('poolJoin')}</button>`}</div></div>`;
+};
+SCR.pre = () => {
+  const b = brief(), c = calc(), n = S.ordered ? 33 : 32, q = Math.max(c.qty, 50), col = [0,1,2,3][A(4)];
+  return `<div class="pad">${back('market')}
+    <div class="hero">${shirt(COLORS[col], 190, `<text x="110" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="${LIGHT.includes(col) ? '#2B2529' : '#ff85a1'}">FIRMA</text>`)}<span class="tag hero-tag">${t('preTag')}</span></div>
+    <div><h1 class="h22">${esc(f(t('prodTitle'), {item: b.item, color: b.color.toLowerCase()}))}</h1><div class="mut">${esc(f(t('prodSub'), b))}</div></div>
+    <span class="big s26">78 100 ${t('sum')}</span>
+    <div class="card g8"><div class="row"><b>${t('batch')}</b><b class="acc">${n} / ${q}</b></div><div class="bar b8"><div style="width:${n / q * 100}%"></div></div><p class="note">${f(t('batchNote'), {q})}</p></div>
+    <div class="opt"><b>${t('sizeLbl')}</b><div class="chips">${['S','M','L','XL'].map(s => `<button class="chip size${s === S.size ? ' sel' : ''}" data-a="size" data-v="${s}">${s}</button>`).join('')}</div></div>
+    ${S.ordered ? `<div class="donebox"><b>${f(t('inBatch'), {s: S.size})}</b><span>${t('notify')}</span><button class="linkish light" data-a="go" data-v="market">${t('toMarket')} →</button></div>` : `<button class="btn" data-a="order">${t('orderBtn')}</button>`}</div>`;
+};
+SCR.profile = () => `<div class="pad"><h1>${t('profTitle')}</h1>
+  <div class="card row"><div class="av big-av">T</div><div class="grow"><b>Demo</b><span class="mut">${t('roleNow')}: ${esc(t('roles')[S.role])}</span></div></div>
+  <div class="card list"><button data-a="go" data-v="proc">${t('myProj')} <span>1</span></button><button data-a="go" data-v="pre">${t('myOrders')} <span>${S.ordered ? 1 : 0}</span></button><button data-a="mk2">${t('sellerPanel')} <span>→</span></button></div>
+  <div class="card g8"><label class="small" for="aiUrlIn">${t('aiUrl')}</label><input id="aiUrlIn" class="txt" inputmode="url" placeholder="http://localhost:5678/webhook/neo-ai" value="${esc(AI_URL)}"><span class="note">${t('aiUrlHint')}</span>
+    <button class="btn small" data-a="saveUrl">${S.urlSaved ? '✓ ' + t('saved2') : t('save')}</button></div>
+  <button class="ghost" data-a="switchRole">${t('switchRole')}</button><button class="linkish" data-a="restart">${t('restart')}</button></div>`;
+
+// ---- overlays ----
+function overlay() {
+  let h = '';
+  if (S.scr === 'ideas' && S.sheet) {
+    const own = S.itab === 'own';
+    const st = own ? S.aiState : null;
+    const tags = st === 'real' ? S.aiTags : own ? t('ownTags') : t('tags')[S.pin];
+    const body = st === 'loading' ? `<div class="loadrow"><span class="spin"></span>${t('aiLoading')}</div>`
+      : `<div class="chips tight">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>${st === 'real' && S.aiSum ? `<p class="note">${esc(S.aiSum)}</p>` : ''}
+        ${st === 'fail' ? `<div class="alert bad">${t('aiFail')}</div><button class="ghost sm" data-a="retryPhoto">${t('retry')}</button>` : `<span class="unit">${st === 'real' ? '✓ ' + t('aiReal') : t('aiDemo')}</span>`}`;
+    h = `<div class="sheet"><div class="row"><b class="s16">${t('aiSees')}</b><button class="linkish" data-a="closeSheet">${t('close')}</button></div>${body}${st === 'loading' ? '' : `<button class="btn" data-a="go" data-v="build">${t('toBuilder')}</button>`}</div>`;
+    if (!own && S.pin >= 0) h = pinSheet();
+  }
+  if (S.scr === 'team' && S.pro >= 0) {
+    const i = S.pro, b = brief(), cn = S.cnt[i] || {p: Math.round(CANDS[i][2] * 1.15 / 1000) * 1000, d: CANDS[i][3] + 1};
+    h = `<div class="scrim" data-a="closePro"></div><div class="sheet"><div class="row"><b class="s16">${CANDS[i][0]}</b><button class="linkish" data-a="closePro">${t('close')}</button></div>
+      <span class="sub">${f(t('briefFor'), {r: t('candRole')[i]})}</span><div class="card soft">${esc(f(t('proBrief')[i], b))}</div>
+      <div class="row2"><label class="small">${t('price')}<input id="cp" class="txt" inputmode="numeric" value="${cn.p}"></label><label class="small">${t('daysL')}<input id="cd" class="txt" inputmode="numeric" value="${cn.d}"></label></div>
+      <button class="btn" data-a="proSend">${t('counterSend')}</button></div>`;
+  }
+  if (S.cel) {
+    const conf = Array.from({length: 26}, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${['#e0004a','#ff85a1','#ffd24d','#2B2529','#8fb3d9'][k % 5]};animation-delay:${(k % 7) * .08}s"></i>`).join('');
+    h = `<div class="cel"><div class="conf">${conf}</div><div class="celcard"><div class="celicon">✓</div><b>${celTitle()}</b><span>${celSub()}</span><button class="btn" data-a="great">${t('great')}</button></div></div>`;
+  }
+  h = extraOverlay(h);
+  layer.innerHTML = h;
+}
+
+// ---- render ----
+const NAVMAP = {ideas:'studio', build:'studio', chat:'studio', calc:'proj', proc:'proj', team:'proj', market:'market', pre:'market', profile:'profile'};
+function render(keepScroll = true) {
+  const y = view.scrollTop, chatY = document.getElementById('chat')?.scrollTop;
+  document.documentElement.lang = S.lang;
+  view.className = S.scr === 'chat' || S.scr === 'dm' ? 'fixed' : '';
+  view.innerHTML = SCR[S.scr]();
+  view.classList.toggle('withnav', S.scr !== 'login');
+  nav.style.display = S.scr === 'login' ? 'none' : '';
+  nav.innerHTML = `<div>${navItems().map(([to, k]) => `<button class="${NAVMAP[S.scr] === NAVMAP[to] ? 'on' : ''}" data-a="go" data-v="${to}">${t(k)}</button>`).join('')}</div>`;
+  document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
+  if (keepScroll) view.scrollTop = y;
+  const ch = document.getElementById('chat'); if (ch) ch.scrollTop = keepScroll && chatY != null ? chatY : ch.scrollHeight;
+  overlay();
+}
+const go = to => { S.scr = to; render(false); };
+const later = (ms, fn) => setTimeout(() => { fn(); render(); }, ms);
+
+const ACT = {
+  go: v => go(v), noop: () => {},
+  tg: () => { S.lstep = 'code'; render(); later(1600, () => { S.lstep = 'ok'; later(800, () => S.lstep = 'role'); }); },
+  demo: () => { S.lstep = 'role'; render(); },
+  role: v => { S.role = +v; render(); },
+  enter: () => go(S.role >= 3 ? 'jobs' : S.role === 1 ? 'market' : 'ideas'),
+  itab: v => { S.itab = v; S.sheet = false; render(); },
+  pin: v => { S.pin = +v; S.sheet = true; S.aiState = null; const pr = [[0,0],[12,0],[0,3],[3,0],[0,3],[2,1]][+v]; S.color = pr[0]; S.fabric = pr[1]; render(); },
+  closeSheet: () => { S.sheet = false; render(); },
+  fab: v => { S.fabric = +v; render(); }, col: v => { S.color = +v; render(); }, prt: v => { S.print = +v; render(); }, pat: v => { S.patch = +v; render(); },
+  toChat: () => { S.fromB = true; go('chat'); },
+  ans: v => { S.ans[S.step] = +v; S.step = nextMissing(); render(false); },
+  redo: () => { S.step = 0; S.ans = []; render(false); },
+  yes: () => { S.calcLoading = true; go('calc'); later(900, () => S.calcLoading = false); },
+  viz: v => { S.viz = +v; render(); },
+  tteam: v => { S.tteam = v; render(); },
+  invite: v => { const i = +v; S.cand[i] = 1; render(); later(1300, () => { S.cnt[i] = S.cnt[i] || {p: Math.round(CANDS[i][2] * 1.15 / 1000) * 1000, d: CANDS[i][3] + 1}; S.cand[i] = 2; }); },
+  acc: v => { S.cand[+v] = 3; render(); }, dec: v => { S.cand[+v] = 4; render(); },
+  pro: v => { S.pro = +v; render(); }, closePro: () => { S.pro = -1; render(); },
+  proSend: () => { const i = S.pro; S.cnt[i] = {p: +String(document.getElementById('cp').value).replace(/\D/g, '') || CANDS[i][2], d: +document.getElementById('cd').value || CANDS[i][3]}; S.cand[i] = 2; S.pro = -1; render(); },
+  appr: v => { const i = +v, c = calc(); S.ms[i] = 'done'; if (S.ms[i + 1] === 'wait') S.ms[i + 1] = 'review'; S.cel = {type: 'ms', x: [c.st[0].sum, c.st[1].sum, c.st[3].sum, c.st[6].sum][i]}; render(); },
+  ret: v => { const i = +v; S.ms[i] = 'ret'; render(); later(1500, () => S.ms[i] = 'review'); },
+  launch: () => { S.cel = {type: 'mk'}; render(); },
+  great: () => { const mk = S.cel.type === 'mk'; S.cel = null; mk ? go('pre') : render(); },
+  mk: v => { S.mk = v; render(); }, pop: v => { S.q = v; render(); }, filt: v => { S.filt = S.filt === +v ? -1 : +v; render(); },
+  rfq: () => { S.rfq = true; render(); }, offer: v => { S.offer = +v; render(); }, pool: () => { S.pool = true; render(); },
+  size: v => { S.size = v; render(); }, order: () => { S.ordered = true; render(); },
+  mk2: () => { S.mk = 'whole'; go('market'); },
+  switchRole: () => { S.lstep = 'role'; go('login'); },
+  retryPhoto: () => analyzePhoto(),
+  retryText: v => { S.extra = S.extra.filter(x => x.retry !== v); S.extra.pop(); sendText(v); },
+  saveUrl: () => { AI_URL = document.getElementById('aiUrlIn').value.trim(); try { localStorage.setItem('neoAI', AI_URL); } catch (e) {} S.urlSaved = true; render(); },
+  mic: () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { S.extra.push({ai: t('voiceNo')}); render(false); return; }
+    const rec = new SR(), inp = document.getElementById('msg'), btn = document.querySelector('.mic');
+    rec.lang = {uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US'}[S.lang]; rec.interimResults = true;
+    inp.value = ''; inp.placeholder = t('listening'); btn.classList.add('rec');
+    rec.onresult = e => { inp.value = Array.from(e.results).map(r => r[0].transcript).join(''); };
+    rec.onerror = () => {};
+    rec.onend = () => { btn.classList.remove('rec'); inp.placeholder = t('msgPh'); if (inp.value.trim()) sendText(inp.value.trim()); };
+    try { rec.start(); } catch (e) { btn.classList.remove('rec'); }
+  },
+  restart: () => location.reload()
+};
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-l]'); if (l) { S.lang = l.dataset.l; render(); return; }
+  const a = e.target.closest('[data-a]'); if (a && ACT[a.dataset.a]) ACT[a.dataset.a](a.dataset.v);
+});
+const readImg = (input, cb) => { const fl = input.files && input.files[0]; if (!fl) return; const r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(fl); };
+document.addEventListener('change', e => {
+  if (e.target.id === 'ownFile') readImg(e.target, u => { S.own = u; analyzePhoto(); });
+  if (e.target.id === 'printFile') readImg(e.target, u => { S.printImg = u; S.print = 1; render(); });
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'bTextIn') { S.text = e.target.value; const tx = document.getElementById('bText'); if (tx) tx.textContent = S.text; }
+  if (e.target.id === 'mkq') { S.q = e.target.value; document.getElementById('mkList').innerHTML = mkList(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'msg' && e.key === 'Enter' && e.target.value.trim()) sendText(e.target.value.trim());
+});
+// ===== v4: specialist side, earnings, cases, works feed =====
+Object.assign(S, {taken: [false, false, false], jobBrief: -1, earn: ['paid', 'review', 'active'], busy: [2, 3, 9], myPins: [], hired: {}, saved: {}});
+const isPro = () => S.role >= 3;
+const PRO = S => S.role - 3; // 0 art, 1 pattern maker, 2 stylist, 3 manager, 4 workshop, 5 retail
+const BASE = [300000, 250000, 200000, 200000, 1100000, 150000], MULT = [1, 1.6, 4], JDAYS = [21, 30, 25], JMATCH = [96, 88, 81];
+const EARN = [250000, 120000, 300000];
+const AUTHORS = [['Madina R.', 3], ['Aziz T.', 4], ['Nodira S.', 3], ['Bekzod U.', 7], ['Kamola Y.', 5], ['Nur Tikuv', 7]];
+Object.assign(NAVMAP, {jobs: 'jobs', earn: 'earn'});
+function navItems() {
+  return isPro() ? [['jobs', 'navJobs'], ['ideas', 'navFeed'], ['catalog', 'navCat'], ['earn', 'navEarn'], ['profile', 'navProfile']]
+                 : [['market', 'navMarket'], ['ideas', 'navStudio'], ['catalog', 'navCat'], ['proc', 'navProj'], ['profile', 'navProfile']];
+}
+const proBriefFor = () => { const r = PRO(S); return r === 2 ? t('proBrief2')[0] : r === 5 ? t('proBrief2')[1] : t('proBrief')[[0, 1, 0, 3, 2, 0][r]]; };
+const earnList = () => {
+  const items = t('earnItems').map((n, i) => ({n, s: EARN[i], st: S.earn[i], i}));
+  S.taken.forEach((on, j) => { if (on) items.push({n: t('jobs')[j][0], s: BASE[PRO(S)] * MULT[j], st: S.earn[3 + j] || 'active', i: 3 + j}); });
+  return items;
+};
+function celTitle() { return S.cel.type === 'ms' ? t('celebMs') : S.cel.type === 'pay' ? t('celebPay') : t('celebMk'); }
+function celSub() { return S.cel.type === 'ms' ? f(t('celebMsSub'), {x: num(S.cel.x)}) : S.cel.type === 'pay' ? f(t('celebPaySub'), {x: num(S.cel.x)}) : t('celebMkSub'); }
+
+SCR.jobs = () => {
+  const r = PRO(S);
+  const cap = r === 4 ? `<div class="card g8"><b class="small">${t('capacity')}</b><div class="days">${Array.from({length: 14}, (_, d) => `<button class="day${S.busy.includes(d) ? ' busy' : ''}" data-a="day" data-v="${d}" aria-pressed="${S.busy.includes(d)}">${13 + d > 31 ? 13 + d - 31 : 13 + d}</button>`).join('')}</div><span class="note">${t('capHint')}</span></div>` : '';
+  const jobs = t('jobs').map(([title, who], j) => `<div class="card job g8">
+      <div class="row"><b class="s16">${esc(title)}</b><span class="matchp">${JMATCH[j]}%<small>${t('match')}</small></span></div>
+      <span class="mut">${esc(who)}</span>
+      <div class="kv"><span>${t('yourPart')}</span><b>${num(BASE[r] * MULT[j])} ${t('sum')}</b></div><div class="kv"><span>${t('deadline')}</span><b>${JDAYS[j]} ${t('d')}</b></div>
+      <span class="mut">${t('why')}:</span><div class="chips tight">${[t('rsnSkill')[r], t('rsnFree'), t('rsnRating')].map(x => `<span class="tag">✓ ${esc(x)}</span>`).join('')}</div>
+      ${S.taken[j] ? `<span class="pill ok">✓ ${t('taken')}</span>` : `<div class="row2"><button class="ghost sm" data-a="jobBrief" data-v="${j}">${t('seeBrief')}</button><button class="btn small" data-a="take" data-v="${j}">${t('take')}</button></div>`}</div>`).join('');
+  return `<div class="pad">${head(f(t('jobsSub'), {r: t('roles')[S.role]}), t('jobsHi'))}
+    <div class="totals"><div><span>${t('stFree')}</span><b>${t('stFreeV')}</b></div><div><span>${t('stRating')}</span><b>★ 4.8</b></div><div><span>${t('stDone')}</span><b>${12 + S.earn.filter(x => x === 'paid').length - 1}</b></div></div>
+    <div class="alert good">${t('noBid')}</div>${cap}${jobs}</div>`;
+};
+SCR.earn = () => {
+  const items = earnList(), paid = items.filter(x => x.st === 'paid').reduce((a, x) => a + x.s, 0), esc2 = items.filter(x => x.st !== 'paid').reduce((a, x) => a + x.s, 0);
+  return `<div class="pad"><h1>${t('earnTitle')}</h1>
+    <div class="grid2"><div class="card dark"><span class="lbl">${t('earnPaid')}</span><span class="big s22">${num(paid)}</span><span class="unit">${t('sum')}</span></div><div class="card"><span class="lbl">${t('earnEscrow')}</span><span class="big s22">${num(esc2)}</span><span class="unit">${t('sum')}</span></div></div>
+    <div class="steps">${items.map(x => `<div class="ms"><div class="sline"><span class="dot ${x.st === 'paid' ? 'done' : x.st === 'review' ? 'cur' : 'todo'}">${x.st === 'paid' ? '✓' : '•'}</span><b>${esc(x.n)}</b><span class="mut">${num(x.s)}</span></div>
+      <span class="mut">${x.st === 'paid' ? t('stPaid') : x.st === 'review' ? t('stReview') : t('stActive')}</span>${x.st === 'active' ? `<button class="btn small" data-a="submitMs" data-v="${x.i}">${t('submit')}</button>` : ''}</div>`).join('')}</div>
+    <p class="note">${t('earnFee')}</p></div>`;
+};
+const oldProfile = SCR.profile;
+SCR.profile = () => {
+  const base = oldProfile();
+  if (!isPro()) return base;
+  const cases = `<h2>${t('cases')}</h2>${t('caseItems').map(([n, q], i) => `<div class="card g8 casec"><div class="row"><b>${esc(n)}</b><span class="pill ok">✓ ${t('caseVerified')}</span></div><div class="caserow"><span class="tag">${t('stepNames')[0]}</span>→<span class="tag">${['PDF', 'tech pack'][i]}</span>→<span class="tag">★ 5.0</span></div><span class="note">${esc(q)}</span></div>`).join('')}`;
+  return base.replace(`<button class="ghost" data-a="switchRole">`, cases + `<button class="ghost" data-a="switchRole">`);
+};
+const oldIdeas = SCR.ideas;
+SCR.ideas = () => {
+  let h = oldIdeas();
+  if (S.itab !== 'base') return h;
+  // author labels on pins
+  AUTHORS.forEach(([n], i) => { h = h.replace(`<span>${esc(t('pins')[i])}</span></button>`, `<span>${esc(t('pins')[i])}</span><em class="auth">${n}</em></button>`); });
+  const mine = S.myPins.map(u => `<div class="pin mine"><img src="${u}" alt=""><span>${t('you')}</span></div>`).join('');
+  h = h.replace('<div class="pins">', `<div class="pins">${mine}`);
+  if (isPro()) {
+    h = h.replace(esc(t('ideasSub')), esc(t('feedSub'))).replace(`<h1>${esc(t('ideas'))}</h1>`, `<h1>${t('feedTitle')}</h1>`)
+      .replace(`<button class="ghost" data-a="go" data-v="build">${t('ownDesign')}</button>`, `<label class="btn"><input type="file" accept="image/*" id="pubFile" class="sr">${t('publish')}</label>`)
+      .replace(`<button class="linkish" data-a="go" data-v="chat">${t('orChat')}</button>`, '');
+  } else {
+    h = h.replace(esc(t('ideasSub')), esc(t('feedSub')));
+  }
+  return h;
+};
+function pinSheet() {
+  const i = S.pin, [n, ri] = AUTHORS[i];
+  return `<div class="sheet"><div class="row"><b class="s16">${esc(t('pins')[i])}</b><button class="linkish" data-a="closeSheet">${t('close')}</button></div>
+    <div class="row author"><div class="av">${n[0]}</div><div class="grow"><b>${n}</b><span class="mut">${esc(t('roles')[ri])} · ${t('city')} · ★ 4.${9 - i % 3}</span></div><button class="ghost sm heart" data-a="savePin" data-v="${i}" aria-pressed="${!!S.saved[i]}">${S.saved[i] ? '♥ ' + t('saved3') : '♡ ' + t('save2')}</button></div>
+    <div class="chips tight">${t('tags')[i].map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+    <div class="row2">${S.hired[i] ? `<span class="pill ok">✓ ${t('hired')}</span>` : `<button class="ghost" data-a="hire" data-v="${i}">${t('hireAuthor')}</button>`}${isPro() ? '' : `<button class="btn" data-a="go" data-v="build">${t('sewThis')}</button>`}</div></div>`;
+}
+function extraOverlay(h) {
+  if (S.scr === 'jobs' && S.jobBrief >= 0) {
+    const j = S.jobBrief;
+    return `<div class="scrim" data-a="closeJob"></div><div class="sheet"><div class="row"><b class="s16">${esc(t('jobs')[j][0])}</b><button class="linkish" data-a="closeJob">${t('close')}</button></div>
+      <span class="sub">${f(t('briefFor'), {r: t('roles')[S.role]})}</span><div class="card soft">${esc(f(proBriefFor(), brief()))}</div>
+      <div class="kv"><span>${t('yourPart')}</span><b>${num(BASE[PRO(S)] * MULT[j])} ${t('sum')}</b></div>
+      <button class="btn" data-a="take" data-v="${j}">${t('take')}</button></div>`;
+  }
+  return typeof extraOverlay5 === 'function' ? extraOverlay5(h) : h;
+}
+Object.assign(ACT, {
+  take: v => { S.taken[+v] = true; S.jobBrief = -1; render(); },
+  jobBrief: v => { S.jobBrief = +v; render(); }, closeJob: () => { S.jobBrief = -1; render(); },
+  day: v => { const d = +v; S.busy = S.busy.includes(d) ? S.busy.filter(x => x !== d) : [...S.busy, d]; render(); },
+  submitMs: v => { const i = +v; S.earn[i] = 'review'; render(); later(1600, () => { S.earn[i] = 'paid'; const it = earnList().find(x => x.i === i); S.cel = {type: 'pay', x: it ? it.s : 0}; }); },
+  hire: v => { S.hired[+v] = true; render(); }, savePin: v => { S.saved[+v] = !S.saved[+v]; render(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'pubFile') readImg(e.target, u => { S.myPins.unshift(u); render(); });
+});
+
+// ===== v5: catalogue of companies and specialists, direct messages, teams =====
+Object.assign(S, {ctab: 'firms', firm: -1, quoted: {}, team: [], threads: {}, dm: null, rfilt: -1});
+Object.assign(NAVMAP, {catalog: 'catalog', dm: 'catalog'});
+// [name, free %, MOQ, staff, rating, pro]
+const FIRMS = [['Nur Tikuv', 40, 50, 28, 4.8, true], ['Andijon Trikotaj', 15, 300, 140, 4.6, true], ['Silk Road Wear', 60, 20, 12, 4.9, false], ['Namangan Uniform', 30, 100, 55, 4.5, false], ['Print Lab', 70, 10, 9, 4.7, false]];
+// [name, role index, work colours, achievements, rating]
+const PROS = [['Madina R.', 3, ['#2B2529', '#ff85a1', '#8fb3d9'], [0, 1, 4], 4.9], ['Aziz T.', 4, ['#3b5b85', '#2B2529', '#f4f1ee'], [1, 2], 4.8],
+  ['Kamola Y.', 5, ['url(#adrasP)', '#ffd1dc', '#6b4e9b'], [3, 2], 4.9], ['Sardor K.', 4, ['#7d8b5a', '#d8c3a5', '#2B2529'], [0, 4], 4.7],
+  ['Dilnoza A.', 3, ['#e0004a', '#f2c14e', '#3d8b7d'], [2, 3], 4.9], ['Jasur M.', 6, ['#9aa5b1', '#1f3a5f', '#2B2529'], [0, 1], 4.8]];
+const who = id => id[0] === 'f' ? {n: FIRMS[+id.slice(1)][0], s: t('firmTypes')[+id.slice(1)] + ' · ' + t('cities')[+id.slice(1)]} : {n: PROS[+id.slice(1)][0], s: t('roles')[PROS[+id.slice(1)][1]]};
+const avatar = n => `<div class="av">${esc(n[0])}</div>`;
+
+SCR.catalog = () => {
+  const n = Object.keys(S.threads).length;
+  const tabs = `<div class="tabs">${[['firms', 'tFirms'], ['pros', 'tPros'], ['msgs', 'tMsgs']].map(([k, l]) => `<button class="${S.ctab === k ? 'on' : ''}" data-a="ctab" data-v="${k}">${t(l)}${k === 'msgs' && n ? ` (${n})` : ''}</button>`).join('')}</div>`;
+  let body = '';
+  if (S.ctab === 'firms') {
+    const order = FIRMS.map((x, i) => i).sort((a, b) => FIRMS[b][5] - FIRMS[a][5]);
+    body = `<div class="card adcard"><span class="adl">${t('adLabel')}</span><b>${t('ad')}</b><button class="linkish left" data-a="firm" data-v="2">${t('more')} →</button></div>`
+      + order.map(i => { const [nm, free, moq, , r, pro] = FIRMS[i];
+        return `<div class="card g8${pro ? ' procard' : ''}"><div class="row">${avatar(nm)}<div class="grow"><b>${nm}</b><span class="mut">${esc(t('firmTypes')[i])} · ${esc(t('cities')[i])} · ★ ${r}</span></div>${pro ? `<span class="probadge">${t('promoted')}</span>` : ''}</div>
+          <span class="note">${esc(t('firmSpec')[i])}</span>
+          <div class="kv"><span>${t('firmFree')}</span><b>${free}%</b></div><div class="bar b8"><div style="width:${free}%"></div></div>
+          <div class="kv"><span>${t('firmStock')}</span><b>${esc(t('firmStockV')[i])}</b></div><div class="kv"><span>${t('firmMoq')}</span><b>${moq} ${t('pcs')}</b></div>
+          <div class="row2"><button class="ghost sm" data-a="dmOpen" data-v="f${i}">${t('write')}</button><button class="btn small" data-a="firm" data-v="${i}">${t('more')}</button></div></div>`; }).join('')
+      + `<p class="note">${t('pricing')}</p><span class="unit center">${t('demoData')}</span>`;
+  } else if (S.ctab === 'pros') {
+    const team = S.team.length ? `<div class="chips tight">${S.team.map(id => `<span class="tag">${esc(who(id).n)} · ${esc(who(id).s)}</span>`).join('')}</div>${S.team.length >= 2 ? `<span class="pill ok">✓ ${t('teamReady')}</span><button class="btn small" data-a="teamJobs">${t('teamJobs')} →</button>` : ''}` : `<span class="note">${t('teamEmpty')}</span>`;
+    const roles = [...new Set(PROS.map(p => p[1]))];
+    body = `<div class="card g8 teamcard"><b>${t('myTeam')} (${S.team.length})</b>${team}</div>
+      <div class="chips scrollx"><button class="chip sm${S.rfilt < 0 ? ' sel' : ''}" data-a="rfilt" data-v="-1">${t('allRoles')}</button>${roles.map(r => `<button class="chip sm${S.rfilt === r ? ' sel' : ''}" data-a="rfilt" data-v="${r}">${esc(t('roles')[r])}</button>`).join('')}</div>`
+      + PROS.map((p, i) => ({p, i})).filter(({p}) => S.rfilt < 0 || p[1] === S.rfilt).map(({p: [nm, ri, cols, ach, r], i}) => `<div class="card g8">
+        <div class="row">${avatar(nm)}<div class="grow"><b>${nm}</b><span class="mut">${esc(t('roles')[ri])} · ${t('city')} · ★ ${r}</span></div></div>
+        <span class="mut">${t('works')}</span><div class="worksrow">${cols.map(c => `<div class="wk">${shirt(c, 64)}</div>`).join('')}</div>
+        <div class="chips tight">${ach.map(a => `<span class="tag ach">★ ${esc(t('achiev')[a])}</span>`).join('')}</div>
+        <div class="row2"><button class="ghost sm" data-a="dmOpen" data-v="p${i}">${t('write')}</button>${S.team.includes('p' + i) ? `<span class="pill ok">✓ ${t('inTeam2')}</span>` : `<button class="btn small" data-a="toTeam" data-v="p${i}">${t('toTeam')}</button>`}</div></div>`).join('');
+  } else {
+    const ids = Object.keys(S.threads);
+    body = ids.length ? `<div class="card list">${ids.map(id => { const m = S.threads[id], last = m[m.length - 1];
+      return `<button data-a="dmOpen" data-v="${id}"><span class="row" style="gap:10px">${avatar(who(id).n)}<span class="grow" style="text-align:left"><b>${esc(who(id).n)}</b><span class="mut">${esc((last.me || last.them || '').slice(0, 42))}…</span></span></span></button>`; }).join('')}</div>`
+      : `<div class="empty"><b>${t('msgsEmpty')}</b><span class="note">${t('msgsEmptyS')}</span></div>`;
+  }
+  return `<div class="pad">${head(t('catSub'), t('catTitle'))}${tabs}${body}</div>`;
+};
+SCR.dm = () => {
+  const id = S.dm, w = who(id), msgs = S.threads[id] || [], person = id[0] === 'p';
+  return `<div class="chatwrap"><div class="top"><button class="back" data-a="dmBack">${t('back')}</button><div class="row">${avatar(w.n)}<div class="grow"><b>${esc(w.n)}</b><span class="mut">${esc(w.s)}</span></div>
+      ${person ? (S.team.includes(id) ? `<span class="pill ok">✓ ${t('inTeam2')}</span>` : `<button class="btn small" data-a="toTeam" data-v="${id}">${t('toTeam')}</button>`) : ''}</div></div>
+    <div class="chat" id="chat">${msgs.map(m => m.me ? `<div class="me">${esc(m.me)}</div>` : `<div class="ai">${esc(m.them)}</div>`).join('')}
+      <div class="chips">${t('quick').map((q, i) => `<button class="chip sm" data-a="quick" data-v="${i}">${esc(q)}</button>`).join('')}</div></div>
+    <div class="input"><label for="dmIn" class="sr">${t('dmPh')}</label><input id="dmIn" placeholder="${t('dmPh')}"><button class="mic" data-a="dmSend" aria-label="${t('send2')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div></div>`;
+};
+function sendDm(text) {
+  const id = S.dm; (S.threads[id] = S.threads[id] || []).push({me: text}); render(false);
+  const k = S.threads[id].filter(m => m.them).length % 3;
+  setTimeout(() => { S.threads[id].push({them: t('autoReply')[k]}); if (S.scr === 'dm') render(false); }, 900);
+}
+function extraOverlay5(h) {
+  if (S.scr === 'catalog' && S.firm >= 0) {
+    const i = S.firm, [nm, free, moq, staff, r] = FIRMS[i];
+    return `<div class="scrim" data-a="closeFirm"></div><div class="sheet"><div class="row"><b class="s16">${nm}</b><button class="linkish" data-a="closeFirm">${t('close')}</button></div>
+      <span class="mut">${esc(t('firmTypes')[i])} · ${esc(t('cities')[i])} · ★ ${r}</span>
+      <div class="kv"><span>${t('firmEquip')}</span><b>${esc(t('firmEquipV')[i])}</b></div><div class="kv"><span>${t('firmStock')}</span><b>${esc(t('firmStockV')[i])}</b></div>
+      <div class="kv"><span>${t('firmFree')}</span><b>${free}%</b></div><div class="kv"><span>${t('firmMoq')}</span><b>${moq} ${t('pcs')}</b></div><div class="kv"><span>${t('firmStaff')}</span><b>${staff}</b></div>
+      ${S.quoted[i] ? `<span class="pill ok">✓ ${t('reqSent')}</span>` : ''}
+      <div class="row2"><button class="ghost" data-a="dmOpen" data-v="f${i}">${t('write')}</button>${S.quoted[i] ? '' : `<button class="btn" data-a="quote" data-v="${i}">${t('reqQuote')}</button>`}</div></div>`;
+  }
+  return h;
+}
+Object.assign(ACT, {
+  ctab: v => { S.ctab = v; render(); }, firm: v => { S.firm = +v; render(); }, closeFirm: () => { S.firm = -1; render(); },
+  quote: v => { S.quoted[+v] = true; render(); }, rfilt: v => { S.rfilt = +v; render(); },
+  dmOpen: v => { S.firm = -1; S.dm = v; S.threads[v] = S.threads[v] || []; go('dm'); },
+  dmBack: () => { S.ctab = 'msgs'; if (!S.threads[S.dm].length) delete S.threads[S.dm]; go('catalog'); },
+  toTeam: v => { if (!S.team.includes(v)) S.team.push(v); render(); },
+  quick: v => sendDm(t('quick')[+v]),
+  dmSend: () => { const el = document.getElementById('dmIn'); if (el && el.value.trim()) sendDm(el.value.trim()); },
+  teamJobs: () => go(isPro() ? 'jobs' : 'proc')
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'dmIn' && e.key === 'Enter' && e.target.value.trim()) sendDm(e.target.value.trim()); });
+
+render();
+}
+
+</script>
+</body>
+</html>

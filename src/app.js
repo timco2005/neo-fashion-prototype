@@ -279,7 +279,7 @@ const NAVMAP = {ideas:'studio', build:'studio', chat:'studio', calc:'proj', proc
 function render(keepScroll = true) {
   const y = view.scrollTop, chatY = document.getElementById('chat')?.scrollTop;
   document.documentElement.lang = S.lang;
-  view.className = S.scr === 'chat' ? 'fixed' : '';
+  view.className = S.scr === 'chat' || S.scr === 'dm' ? 'fixed' : '';
   view.innerHTML = SCR[S.scr]();
   view.classList.toggle('withnav', S.scr !== 'login');
   nav.style.display = S.scr === 'login' ? 'none' : '';
