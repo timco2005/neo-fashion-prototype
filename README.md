@@ -7,6 +7,16 @@
 
 `index.html` — bitta fayl / один файл / one file. No install, no build, no internet needed (internet only loads the font).
 
+### Versiyalar · Версии · Versions
+| | UZ | RU | EN | Link |
+|---|---|---|---|---|
+| **v4** (joriy / текущая / current) | Mutaxassis tomoni: «Siz uchun buyurtmalar», bosqich qabul kuni to'lov, keyslar, sex kalendari; «Shunday tikish / Muallifni yollash» lentasi | Сторона специалиста: «Заказы для вас», выплата в день приёмки, кейсы, календарь цеха; лента «Сшить такое / Нанять автора» | Specialist side: “Orders for you”, payout on acceptance day, cases, workshop calendar; feed with “Make this / Hire the author” | [https://timco2005.github.io/neo-fashion-prototype/versions/v4/](https://timco2005.github.io/neo-fashion-prototype/versions/v4/) |
+| **v3** | Mijoz oqimi, 9 bosqichli AI brif, hisob, ishlab chiqarish, jamoa, market, n8n orqali haqiqiy AI | Путь клиента, AI-бриф из 9 шагов, расчёт, производство, команда, маркет, настоящий AI через n8n | Client flow, 9-step AI brief, estimate, production, team, market, real AI via n8n | [https://timco2005.github.io/neo-fashion-prototype/versions/v3/](https://timco2005.github.io/neo-fashion-prototype/versions/v3/) |
+
+Mutaxassis tomonini ko'rish uchun kirishda Konstruktor, Sex va boshqa rolni tanlang · Чтобы увидеть сторону специалиста, при входе выберите роль «Конструктор», «Цех» и др. · To see the specialist side, pick Pattern maker, Workshop or another specialist role at login.
+
+Kod: `src/` → `python3 build.py` → `index.html` · Код: `src/` → `python3 build.py` → `index.html` · Code: `src/` → `python3 build.py` → `index.html`
+
 ---
 
 ## O'zbekcha

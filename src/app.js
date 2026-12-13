@@ -257,6 +257,7 @@ function overlay() {
       : `<div class="chips tight">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>${st === 'real' && S.aiSum ? `<p class="note">${esc(S.aiSum)}</p>` : ''}
         ${st === 'fail' ? `<div class="alert bad">${t('aiFail')}</div><button class="ghost sm" data-a="retryPhoto">${t('retry')}</button>` : `<span class="unit">${st === 'real' ? '✓ ' + t('aiReal') : t('aiDemo')}</span>`}`;
     h = `<div class="sheet"><div class="row"><b class="s16">${t('aiSees')}</b><button class="linkish" data-a="closeSheet">${t('close')}</button></div>${body}${st === 'loading' ? '' : `<button class="btn" data-a="go" data-v="build">${t('toBuilder')}</button>`}</div>`;
+    if (!own && S.pin >= 0) h = pinSheet();
   }
   if (S.scr === 'team' && S.pro >= 0) {
     const i = S.pro, b = brief(), cn = S.cnt[i] || {p: Math.round(CANDS[i][2] * 1.15 / 1000) * 1000, d: CANDS[i][3] + 1};
@@ -267,8 +268,9 @@ function overlay() {
   }
   if (S.cel) {
     const conf = Array.from({length: 26}, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${['#e0004a','#ff85a1','#ffd24d','#2B2529','#8fb3d9'][k % 5]};animation-delay:${(k % 7) * .08}s"></i>`).join('');
-    h = `<div class="cel"><div class="conf">${conf}</div><div class="celcard"><div class="celicon">✓</div><b>${S.cel.type === 'ms' ? t('celebMs') : t('celebMk')}</b><span>${S.cel.type === 'ms' ? f(t('celebMsSub'), {x: num(S.cel.x)}) : t('celebMkSub')}</span><button class="btn" data-a="great">${t('great')}</button></div></div>`;
+    h = `<div class="cel"><div class="conf">${conf}</div><div class="celcard"><div class="celicon">✓</div><b>${celTitle()}</b><span>${celSub()}</span><button class="btn" data-a="great">${t('great')}</button></div></div>`;
   }
+  h = extraOverlay(h);
   layer.innerHTML = h;
 }
 
@@ -281,7 +283,7 @@ function render(keepScroll = true) {
   view.innerHTML = SCR[S.scr]();
   view.classList.toggle('withnav', S.scr !== 'login');
   nav.style.display = S.scr === 'login' ? 'none' : '';
-  nav.innerHTML = `<div>${[['market','navMarket'],['ideas','navStudio'],['proc','navProj'],['profile','navProfile']].map(([to, k]) => `<button class="${NAVMAP[S.scr] === NAVMAP[to] ? 'on' : ''}" data-a="go" data-v="${to}">${t(k)}</button>`).join('')}</div>`;
+  nav.innerHTML = `<div>${navItems().map(([to, k]) => `<button class="${NAVMAP[S.scr] === NAVMAP[to] ? 'on' : ''}" data-a="go" data-v="${to}">${t(k)}</button>`).join('')}</div>`;
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
   if (keepScroll) view.scrollTop = y;
   const ch = document.getElementById('chat'); if (ch) ch.scrollTop = keepScroll && chatY != null ? chatY : ch.scrollHeight;
@@ -295,7 +297,7 @@ const ACT = {
   tg: () => { S.lstep = 'code'; render(); later(1600, () => { S.lstep = 'ok'; later(800, () => S.lstep = 'role'); }); },
   demo: () => { S.lstep = 'role'; render(); },
   role: v => { S.role = +v; render(); },
-  enter: () => go(S.role === 1 ? 'market' : 'ideas'),
+  enter: () => go(S.role >= 3 ? 'jobs' : S.role === 1 ? 'market' : 'ideas'),
   itab: v => { S.itab = v; S.sheet = false; render(); },
   pin: v => { S.pin = +v; S.sheet = true; S.aiState = null; const pr = [[0,0],[12,0],[0,3],[3,0],[0,3],[2,1]][+v]; S.color = pr[0]; S.fabric = pr[1]; render(); },
   closeSheet: () => { S.sheet = false; render(); },
@@ -351,5 +353,6 @@ document.addEventListener('input', e => {
 document.addEventListener('keydown', e => {
   if (e.target.id === 'msg' && e.key === 'Enter' && e.target.value.trim()) sendText(e.target.value.trim());
 });
+/*V4*/
 render();
 }
